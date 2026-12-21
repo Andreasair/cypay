@@ -1,11 +1,11 @@
-# CYPay Manager.io extension v1.3 (2026)
+# CYPay Manager.io extension v1.4 (2026)
 
 A static Cyprus payroll calculator with native Manager API4 iframe integration. Includes standalone Excel payslip and print/PDF generation, and a reviewed native payslip creation workflow. **Test against a disposable Manager business before production.**
 
 ## Deploy
 
 1. Create a GitHub repository named `cypay`.
-2. Upload the contents of this folder (index.html, styles.css, payroll.js, xlsx.js, app.js, manager.js, README.md, optional tests and .nojekyll).
+2. Upload the contents of this folder (index.html, styles.css, payroll.js, xlsx.js, payslip-template.js, app.js, manager.js, README.md, optional tests and .nojekyll).
 3. Settings → Pages → Deploy from a branch → main / (root) → Save.
 4. Use the actual Pages URL provided by GitHub as an external extension endpoint in Manager → Settings → Extensions → New Extension; placement Reports.
 5. Open the extension inside a test business. CYPay automatically loads the active business. Select an employee, enter payroll amounts, verify Holiday Fund rate and any applicable YTD data, then click Create payslip in Manager beside the preview. Mapping is automatic when the expected items exist; correct only exceptions.
@@ -60,3 +60,9 @@ Deployment for an isolated release: create a `1.2` folder at your GitHub Pages r
 One click creates the native payslip after automated validation. No draft label in the Excel or print exports. No generic accountant review checkbox. Only nonzero payslip mappings are shown; the Holiday Fund rate is visible in the main earnings inputs (0 means exempt). For unusual earnings, use the relevant verified PAYE and SI overrides in settings. Business context, mappings, duplicate prevention, currency check, and read-back remain enforced. The mock API test in posting-tests.js confirms successful posting and duplicate rejection. Live Manager testing is still required.
 
 Publish the complete release in a folder named 1.3, or replace the root release. Endpoint after GitHub Pages deployment: https://andreasair.github.io/cypay/1.3/
+
+## v1.4 — Unified payslip printing
+
+Existing payslips → View → Print / PDF uses the same shared payslip template and A4 print styles as the new payslip preview. Three side-by-side columns show earnings, deductions and employer contributions, followed by net pay and signature lines. Historical records use their original amounts and available metadata, without recalculating taxes or guessing payment dates.
+
+Publish all files in folder `1.4`. Endpoint after Pages deployment: https://andreasair.github.io/cypay/1.4/

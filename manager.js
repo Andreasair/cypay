@@ -54,6 +54,7 @@ const CYManager=(()=>{
  // Native records are displayed from stored line amounts, never recalculated using current tax law.
  function readPayslip(record,items){
    const value=record.item,employeeKey=access(value,'employee'),employee=items.employees.find(x=>x.key===employeeKey);
+   const employeeCode=employee?access(employee.item,'code'):'';
    const name=employee?access(employee.item,'name'):'Unknown employee ('+(employeeKey||'missing ID')+')';
    const date=String(access(value,'date')||'').slice(0,10),reference=String(access(value,'reference')||''),description=String(access(value,'description')||'');
    const currencyKey=employee?access(employee.item,'currency'):null;
@@ -86,7 +87,7 @@ const CYManager=(()=>{
    const sum=arr=>arr.some(x=>x.amount===null)?null:CYPay.round(arr.reduce((a,x)=>a+x.amount,0));
    const gross=sum(earnings),deduction=sum(deductions),employer=sum(contributions);
    const net=gross===null||deduction===null?null:CYPay.round(gross-deduction),cost=gross===null||employer===null?null:CYPay.round(gross+employer);
-   return {key:record.key,employeeKey,name,date,reference,description,currency,currencyKey,verifiedCurrency:!!employee&&!currencyKey,earnings,deductions,contributions,gross,deduction,employer,net,cost,warnings};
+   return {key:record.key,employeeKey,employeeCode,name,date,reference,description,currency,currencyKey,verifiedCurrency:!!employee&&!currencyKey,earnings,deductions,contributions,gross,deduction,employer,net,cost,warnings};
  }
  return {paths,fields,norm,guid,access,active,findDefault,amounts,validateMapping,payload,readPayslip};
 })();
@@ -142,7 +143,7 @@ if(typeof window!=='undefined'){
   }catch(e){postStatus(e.message+(writeAttempted?' Check existing Payslips before retrying.':''),true);if(/Missing active|Expected expense|Expected liability|Rename Net Salary/.test(e.message))$('managerMapping').closest('details').open=true;}finally{busy=false;invalidate();}
  };
  // Read-only history: does not depend on writable account mapping or 2026 tax assumptions.
- let history=[],historyBusiness=null,historyPage=0,historyBusy=false;
+ let history=[],historyBusiness=null,historyCurrency=null,historyPage=0,historyBusy=false;
  const pageSize=25,number=v=>v===null?'—':Number(v).toLocaleString('en-IE',{minimumFractionDigits:2,maximumFractionDigits:2});
  function showHistory(){ invalidate();$('createPanel').hidden=true;$('historyPanel').hidden=false; }
  function showCreate(){ $('historyPanel').hidden=true;$('createPanel').hidden=false;document.body.classList.remove('print-history'); }
@@ -156,11 +157,11 @@ if(typeof window!=='undefined'){
    $('historyPages').innerHTML='<button class="secondary" type="button" data-page="-1" '+(historyPage===0?'disabled':'')+'>Previous</button><span>Page '+(historyPage+1)+' of '+pages+'</span><button class="secondary" type="button" data-page="1" '+(historyPage>=pages-1?'disabled':'')+'>Next</button>';
  }
  async function loadHistory(){
-   if(historyBusy)return;historyBusy=true;history=[];historyBusiness=null;historyPage=0;$('historyLoad').disabled=true;$('historyFilters').hidden=true;$('historyDetail').hidden=true;$('historySheet').textContent='';historyStatus('Loading native payslips…');
+   if(historyBusy)return;historyBusy=true;history=[];historyBusiness=null;historyCurrency=null;historyPage=0;$('historyLoad').disabled=true;$('historyFilters').hidden=true;$('historyDetail').hidden=true;$('historySheet').textContent='';historyStatus('Loading native payslips…');
    try{
      const b=await context(),groups=['employees','earnings','deductions','contributions','payslips'];
      const fetched=Object.fromEntries(await Promise.all(groups.map(async k=>[k,await batch(CYManager.paths[k])])));
-     if(await context()!==b)throw Error('Active business changed. Refresh first.');
+     historyCurrency=await currencyCode();if(await context()!==b)throw Error('Active business changed. Refresh first.');
      history=fetched.payslips.map(x=>CYManager.readPayslip(x,fetched)).sort((a,b)=>b.date.localeCompare(a.date)||a.name.localeCompare(b.name));historyBusiness=b;
      let employees=[...new Map(history.map(r=>[r.employeeKey,r.name])).entries()].filter(([k])=>k);
      $('historyEmployee').innerHTML='<option value="">All employees</option>'+employees.sort((a,b)=>a[1].localeCompare(b[1])).map(([k,v])=>'<option value="'+esc(k)+'">'+esc(v)+'</option>').join('');
@@ -174,8 +175,8 @@ if(typeof window!=='undefined'){
    const row=history.find(r=>r.key===key);if(!row)return;
    try{if(await context()!==historyBusiness){history=[];historyBusiness=null;$('historyFilters').hidden=true;throw Error('Company changed. Reload history.');}}
    catch(e){historyStatus(e.message,true);return;}
-   const table=(title,lines,total)=>'<h3>'+esc(title)+'</h3><table class="history-detail-table"><thead><tr><th>Item</th><th>Description</th><th class="num">Amount</th></tr></thead><tbody>'+lines.map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.description)+'</td><td class="num">'+number(x.amount)+'</td></tr>').join('')+'<tr><th colspan="2">Total</th><th class="num">'+number(total)+'</th></tr></tbody></table>';
-   $('historySheet').innerHTML='<div class="payslip history-payslip"><div class="title"><b>'+esc(historyBusiness)+'</b><h2>PAYSLIP</h2></div><div class="meta">'+[['Employee',row.name],['Posting date',row.date],['Reference',row.reference],['Currency',row.currency],['Description',row.description]].map(([k,v])=>'<div><span>'+esc(k)+'</span>'+esc(v||'—')+'</div>').join('')+'</div>'+table('Earnings',row.earnings,row.gross)+table('Employee deductions',row.deductions,row.deduction)+table('Employer contributions',row.contributions,row.employer)+'<div class="netrow"><span>NET PAY</span><strong>'+number(row.net)+'</strong></div><div class="manager-row"><b>Total recorded employer cost</b><b>'+number(row.cost)+'</b></div>'+row.warnings.map(x=>'<p class="alert">'+esc(x)+'</p>').join('')+'<p class="hint">Read-only copy of amounts recorded in Manager. Does not indicate whether salary has been paid.</p></div>';
+   const currency=row.verifiedCurrency?(historyCurrency||''):'';const meta=[['Employee',row.name],['Pay period',row.date.slice(0,7)],['Employee ID',row.employeeCode],['Posting date',row.date],['Reference',row.reference],['Currency',currency||row.currency]];
+   $('historySheet').innerHTML=CYSlip.render({company:historyBusiness,meta,earnings:row.earnings,deductions:row.deductions,contributions:row.contributions,gross:row.gross,deductionTotal:row.deduction,employerTotal:row.employer,net:row.net,cost:row.cost,currency,notes:row.description,warnings:row.warnings});
    $('historyFilters').hidden=true;$('historyDetail').hidden=false;
  }
  $('historyTab').onclick=()=>{showHistory();if(embedded)loadHistory();else historyStatus('Open the extension inside Manager.io to load existing payslips.',true);};

@@ -1,0 +1,11 @@
+'use strict';
+const assert=require('node:assert/strict');
+const slip=require('./payslip-template');
+const model={company:'A & B <Ltd>',meta:[['Posting date','2025-03-31']],earnings:[{name:'Salary',amount:5000,description:'Actual recorded salary'}],deductions:[{name:'SI',amount:440},{name:'PAYE',amount:0}],contributions:[{name:'SI',amount:440}],gross:5000,deductionTotal:440,employerTotal:440,net:4560,cost:5440,currency:'EUR',notes:'<script>test</script>'};
+const html=slip.render(model);
+for(const v of ['class="payslip"','class="paytable"','Employee deductions','Employer contributions','NET PAY','Employer signature','Employee signature','5,000.00','€4,560.00','0.00','2025-03-31','Actual recorded salary','A &amp; B &lt;Ltd&gt;','&lt;script&gt;test&lt;/script&gt;'])assert.ok(html.includes(v),v);
+assert.ok(!html.includes('<script>'));
+assert.equal(slip.money(null,'EUR'),'—');assert.equal(slip.money(12,''),'12.00');
+const live=slip.render({...model,extraLabel:'Reimbursements',extraAmount:20});assert.ok(live.includes('Reimbursements'));
+const index=require('node:fs').readFileSync(__dirname+'/index.html','utf8');assert.ok(index.indexOf('payslip-template.js?v=1.4')>=0&&index.indexOf('payslip-template.js?v=1.4')<index.indexOf('app.js?v=1.4'));assert.ok(!index.includes('?v=1.3'));
+console.log('Shared payslip template, amounts, metadata, escaping and script order passed.');
