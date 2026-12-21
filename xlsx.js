@@ -19,7 +19,7 @@ function exportPayslip(p,r){
  const num=(ref,v,style=1)=>'<c r="'+ref+'" s="'+style+'"><v>'+Number(v)+'</v></c>';
  const row=(i,arr,h=20)=>'<row r="'+i+'" ht="'+h+'" customHeight="1">'+arr.join('')+'</row>';
  const {earn,ded,emp}=getLines(p,r);
- const rows=[row(1,[str('A1',p.company||'Company',2)],28),row(2,[str('A2',p.approved?'PAYSLIP — 2026':'PAYSLIP — DRAFT / 2026',3)],28),
+ const rows=[row(1,[str('A1',p.company||'Company',2)],28),row(2,[str('A2','PAYSLIP — 2026',3)],28),
  row(4,[str('A4','Employer no.'),str('B4',p.employerNo),str('D4','Period'),str('E4',p.period)]),
  row(5,[str('A5','Name'),str('B5',p.firstName),str('D5','Payment date'),str('E5',p.payDate)]),
  row(6,[str('A6','Surname'),str('B6',p.surname),str('D6','Start date'),str('E6',p.startDate)]),
