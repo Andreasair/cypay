@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict');
+const {calculate,tax}=require('./payroll.js');
+let p={salary:700,payments:12,holidayExempt:true};let r=calculate(p);
+assert.equal(r.si,61.6);assert.equal(r.gesy,18.55);assert.equal(r.net,619.85);assert.equal(r.cost,807.8);assert.equal(r.employer.training,3.5);assert.equal(r.employer.redundancy,8.4);
+assert.equal(tax(22000),0);assert.equal(tax(32000),2000);assert.equal(tax(42000),4500);assert.equal(tax(72000),13500);assert.equal(tax(82000),17000);
+r=calculate({salary:7000,payments:12});assert.equal(r.siBase,5742);assert.equal(r.employer.cohesion,140);
+r=calculate({salary:10000,payments:12,ghsYtd:179000});assert.equal(r.gesy,26.5);assert.equal(r.employer.gesy,29);
+r=calculate({salary:2500,payments:12});assert.equal(r.annualTax,913);assert.equal(r.paye,76.08);assert.equal(r.net,2137.67);
+r=calculate({salary:2500,payments:12,td59:true,afterCap:1000});assert.equal(r.annualTax,713);
+r=calculate({salary:2500,payments:12,td59:false,afterCap:1000});assert.equal(r.annualTax,913);
+r=calculate({salary:1000,payments:12,holidayRate:8});assert.equal(r.employer.holiday,80);assert.equal(r.siBase,1080);assert.equal(r.employer.cohesion,21.6);
+r=calculate({salary:2500,payments:13,extraSalary:2500});assert.equal(r.gross,5000);assert.equal(r.projectedGross,32500);assert.equal(r.paye,208.58);
+assert.throws(()=>calculate({salary:-1,payments:12}));assert.throws(()=>calculate({salary:1000,payments:12,siOverride:2000}));
+console.log('All payroll tests passed.');

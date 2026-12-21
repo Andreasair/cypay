@@ -1,0 +1,63 @@
+"use strict";
+const CYPay = (() => {
+ const R={year:2026,si:.088,gesyEmployee:.0265,gesyEmployer:.029,cohesion:.02,training:.005,redundancy:.012,siMonth:5742,siYear:68904,gesyYear:180000,bands:[[22000,0],[32000,.2],[42000,.25],[72000,.3],[Infinity,.35]]};
+ const round=x=>Math.round((x+Number.EPSILON)*100)/100;
+ const tax=x=>{let total=0,last=0;for(const [limit,rate] of R.bands){total+=Math.max(0,Math.min(x,limit)-last)*rate; last=limit;if(x<=limit)break;}return round(total);};
+ function calculate(p){
+  const n=k=>{const x=Number(p[k]??0);if(!Number.isFinite(x)||x<0)throw Error('Invalid value: '+k);return x;};
+  const optional=k=>p[k]!==''&&p[k]!=null;
+  const salary=n('salary'),extra=n('bonus')+n('overtime')+n('holidayPay')+n('allowance'),thirteenth=n('extraSalary'),leave=n('leaveDeduction');
+  if(leave>salary+extra+thirteenth)throw Error('Unpaid leave exceeds earnings.');
+  const regular=Math.max(0,salary-leave),gross=round(salary+extra+thirteenth-leave),payments=n('payments');
+  if(![12,13,14].includes(payments))throw Error('Select 12, 13 or 14 salary payments.');
+  const holidayRate=n('holidayRate')/100;if(holidayRate!==0&&(holidayRate<.08||holidayRate>.16))throw Error('Holiday fund: enter 0 or a verified rate between 8% and 16%.');
+  const warnings=[];
+  const siYtd=n('siYtd'),ghsYtd=n('ghsYtd');
+  if(siYtd>R.siYear)throw Error('YTD insurable earnings exceed annual cap.');
+  let baseBeforeFund=round(Math.min(gross,R.siMonth,Math.max(0,R.siYear-siYtd)));
+  if(optional('siOverride')){
+   baseBeforeFund=n('siOverride');
+   if(baseBeforeFund>gross||baseBeforeFund>Math.max(0,R.siYear-siYtd))throw Error('Insurable earnings override exceeds current gross or remaining annual cap.');
+  }else if(gross>R.siMonth&&(extra+thirteenth)>0)warnings.push('Non-regular pay exceeds the monthly cap. Confirm the insurable allocation with SIS and enter the verified override.');
+  if(holidayRate===0&&!p.holidayExempt)warnings.push('Holiday fund set to 0%. Confirm the employer is exempt from Central Holiday Fund before issuing.');
+  if(holidayRate>0)warnings.push('Central Holiday Fund applies. Verify annual holiday income and PAYE treatment; use a confirmed PAYE override if required.');
+  const holiday=round(baseBeforeFund*holidayRate);
+  const siBase=round(Math.min(baseBeforeFund+holiday,Math.max(0,R.siYear-siYtd),optional('siOverride')?R.siYear:R.siMonth));
+  const ghsBase=round(Math.min(gross+holiday,Math.max(0,R.gesyYear-ghsYtd)));
+  const si=round(siBase*R.si),gesy=round(ghsBase*R.gesyEmployee);
+  const provident=round(gross*n('providentRate')/100),employerProvident=round(gross*n('employerProvidentRate')/100);
+  if(n('providentRate')>100||n('employerProvidentRate')>100)throw Error('Provident fund rate cannot exceed 100%.');
+  const projectedRegular=salary*payments;
+  if(thirteenth>0&&payments===12)warnings.push('An extra salary was entered with 12 regular payments; confirm the annual forecast.');
+  const projectedGross=optional('annualGross')?n('annualGross'):projectedRegular+extra+(payments===12?thirteenth:Math.max(0,thirteenth-salary*(payments-12)));
+  if(projectedGross<gross)throw Error('Annual gross cannot be less than current gross.');
+  const annualSiBase=optional('annualSiBase')?n('annualSiBase'):Math.min(projectedGross*(1+holidayRate),R.siYear,Math.min(salary*(1+holidayRate),R.siMonth)*12+Math.max(0,projectedGross-salary*12)*(1+holidayRate));
+  if(annualSiBase>R.siYear||annualSiBase>projectedGross*(1+holidayRate)+.01)throw Error('Invalid annual insurable earnings.');
+  const annualGhsBase=Math.min(projectedGross*(1+holidayRate),R.gesyYear);
+  const td=!!p.td59;
+  if(!td&&(n('beforeCap')+n('insuranceAnnual')+n('afterCap')>0))warnings.push('TD59A not confirmed; additional tax allowances ignored.');
+  const before=td?n('beforeCap'):0,after=td?n('afterCap'):0,insurance=td?n('insuranceAnnual'):0;
+  const projectedIncome=projectedGross*(1+holidayRate),intermediate=Math.max(0,projectedIncome-before);
+  const deductible=Math.min(intermediate*.2,annualSiBase*R.si+annualGhsBase*R.gesyEmployee+projectedGross*n('providentRate')/100+insurance);
+  const taxable=Math.max(0,intermediate-deductible-after),annualTax=tax(taxable);
+  // Fixed annual withholding estimate; bonus month estimate uses marginal difference vs recurring earnings.
+  const baselineGross=Math.min(projectedGross,projectedRegular),baselineIncome=baselineGross*(1+holidayRate);
+  const baselineSi=Math.min(baselineGross*(1+holidayRate),R.siYear,Math.min(salary*(1+holidayRate),R.siMonth)*12+Math.max(0,baselineGross-salary*12)*(1+holidayRate));
+  const baselineIntermediate=Math.max(0,baselineIncome-before);
+  const baselineDed=Math.min(baselineIntermediate*.2,baselineSi*R.si+Math.min(baselineIncome,R.gesyYear)*R.gesyEmployee+baselineGross*n('providentRate')/100+insurance);
+  const baselineTax=tax(Math.max(0,baselineIntermediate-baselineDed-after));
+  const regularUnits=salary>0?Math.min(payments,regular/salary+((payments>12)?Math.min(thirteenth,salary*(payments-12))/salary:0)):0;
+  let paye=round(Math.max(0,baselineTax/payments*regularUnits+(extra>0||thirteenth>0&&payments===12?Math.max(0,annualTax-baselineTax):0)));
+  if(optional('annualGross'))paye=round(annualTax/payments*regularUnits);
+  if(optional('payeOverride'))paye=n('payeOverride');
+  else if(optional('annualGross')||leave>0||extra>0||thirteenth>0||holidayRate>0)warnings.push('PAYE is an estimate. Reconcile exceptional earnings, forecast and prior withholding against TD59A; enter verified monthly PAYE if different.');
+  const advances=n('advances'),other=n('other'),prepayments=n('prepayments'),reimbursements=n('reimbursements');
+  const deductions=round(si+gesy+paye+provident+advances+other+prepayments);
+  const employer={si:round(siBase*R.si),cohesion:round((gross+holiday)*R.cohesion),training:round(siBase*R.training),redundancy:round(siBase*R.redundancy),gesy:round(ghsBase*R.gesyEmployer),holiday,provident:employerProvident};
+  const employerTotal=round(Object.values(employer).reduce((a,b)=>a+b,0));
+  const net=round(gross-deductions+reimbursements);if(net<0)warnings.push('Net pay is negative. Review deductions before issuance.');
+  return {gross,si,gesy,paye,provident,advances,other,prepayments,reimbursements,deductions,net,employer,employerTotal,cost:round(gross+employerTotal+reimbursements),siBase,ghsBase,projectedGross:round(projectedGross),taxable:round(taxable),annualTax,annualDeduction:round(deductible),warnings};
+ }
+ return {R,calculate,tax,round};
+})();
+if(typeof module!=='undefined')module.exports=CYPay;
