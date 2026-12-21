@@ -1,48 +1,56 @@
-# CYPay — Cyprus Payroll v1.0
+# CYPay Manager.io extension v1.2 (2026 pilot)
 
-A local-first browser-based payroll calculator and payslip generator for **ordinary Cyprus employment, tax year 2026**. No external scripts, API keys, server, or transmission of entered payroll data. Not a complete statutory payroll system.
+A static Cyprus payroll calculator with native Manager API4 iframe integration. Includes standalone Excel payslip and print/PDF generation, and a reviewed native payslip creation workflow. **Test against a disposable Manager business before production.**
 
-## Quick start
+## Deploy
 
-- Open `CYPay-v1.0.html` directly for the standalone version, or open `index.html` in the extracted ZIP folder.
-- Enter company and employee details, pay period, earnings, deductions and annual salary count.
-- Expand Tax and contribution settings. Confirm Central Holiday Fund status, current-year GESY and SI contribution bases, and signed TD59A allowances when relevant.
-- Verify the result against SIS and the official TD59A. Set a verified PAYE or SI base override whenever appropriate.
-- Review the payslip, mark it reviewed only after checks, and print/save PDF or download Excel. The Excel file is an editable snapshot of the calculation, not a second payroll engine.
-- Save optional records in browser storage, or export/import a JSON backup. A record is keyed by company, SI/employee ID (or name) and pay period, and saving an existing key replaces its draft.
+1. Create a GitHub repository named `cypay`.
+2. Upload the contents of this folder (index.html, styles.css, payroll.js, xlsx.js, app.js, manager.js, README.md, optional tests and .nojekyll).
+3. Settings → Pages → Deploy from a branch → main / (root) → Save.
+4. Use the actual Pages URL provided by GitHub as an external extension endpoint in Manager → Settings → Extensions → New Extension; placement Reports.
+5. Open the extension inside a test business. Click Load business. Select an employee, enter payroll amounts, check mapping and EUR currency; review the calculator and tick accountant review. Validate posting, review totals, then confirm Create native payslip.
 
-## Manager.io / LedgerX
+No API key or user credentials are stored in the repository. The public website serves code only. Payroll data passes via the parent Manager iframe API directly to the active business. Browser local record saving is disabled in embedded mode. Do not upload employee workbooks, real payslips or client data to GitHub.
 
-This is a **manual-entry standalone extension candidate**. To try it as an external extension, upload the extracted files to a static host you control (e.g. GitHub Pages), then enter the HTTPS address of `index.html` in the external extension endpoint if your Manager edition supports it. Select the available Reports or other appropriate placement and test in a disposable business. No Manager API is used yet, and no data or journal entries are posted. Embedded storage behavior can vary between browsers. For confidential records, keep the application on a trusted host and avoid saving sensitive data on shared computers.
+## Existing Manager configuration
 
-## Rate sources (2026)
+CYPay resolves employee and item UUIDs from the active business; it never hard-codes object keys or creates ledger accounts/items.
 
-- [Social Insurance 2026 ceiling](https://sisweb.mlsi.gov.cy/anotato2025/) — EUR 5,742 per month, 68,904 annual.
-- [Official income tax bands](https://www.gov.cy/mof-tax/en/documents/forologiki-dilosi-eisodimatos-atomoy/) — 0% up to 22,000; 20%, 25%, 30%, 35%.
-- [TD59A 2026 and instructions](https://www.gov.cy/media/sites/167/2026/01/TD59A-_-2026_English.pdf) — annual tax base, 20% aggregate cap on qualifying contributions, specific documented allowances and withholding.
-- [GESY contributions](https://www.gesy.org.cy/sites/Sites?d=Desktop&locale=en_US&lookuphost=%2Fen-us%2F&lookuppage=hiofinancing) — employee 2.65%, employer 2.90%, annual ceiling EUR 180,000.
-- [Business in Cyprus](https://www.businessincyprus.gov.cy/doing-business-in-cyprus/running-and-growing-your-business/) — SI 8.8% each, redundancy 1.2%, HR development 0.5%, cohesion 2%.
-- [Employer contributions](https://www.mlsi.gov.cy/mlsi/sdg/sdg.nsf/All/EA4F396F80C4BAA8C22586A10042659F) — conditional Central Holiday Fund, employer contribution rates and inclusion of holiday fund in contribution earnings.
-- [Employer guide](https://www.mlsi.gov.cy/mlsi/sid/sidv2.nsf/0/551C82BEE69E2FC9C2257A170034B0EC/%24file/Employer%27s%20Guide.pdf) — non-regular pay requires allocation to relevant earning periods; older examples have historical SI rates, not used here.
-- Functional inspiration: https://cyprussalary.com/; original CYPay interface and supplied payslip layout.
+| Payroll item | Expense | Liability |
+| --- | --- | --- |
+| Gross Salary | 6000 | employee clearing via native payslip |
+| Social Insurance - Deductions 8.80% | — | 2410 |
+| GeSY - Deductions 2.65% | — | 2410 |
+| Social Insurance - Contributions 8.80% | 6030 | 2410 |
+| GeSY - Contributions 2.90% | 6010 | 2410 |
+| Human Resource - Contributions 0.50% | 6020 | 2410 |
+| Redundancy - Contributions 1.20% | 6005 | 2410 |
+| Social Cohesion - Contributions 2.00% | 6015 | 2410 |
 
-## Calculation scope and limitations
+**Rename the earnings item “Net Salary” to “Gross Salary”** without changing expense account 6000. Native payslips subtract employee deductions from gross earnings, so the existing label would be misleading. Configure an income tax liability and PAYE deduction item if applicable. Optional items (holiday fund, provident fund, advances, reimbursements, other deductions) must be explicitly mapped to suitable accounts before any nonzero amounts can post. For optional deductions, this pilot requires a balance-sheet account; salary advances should be appropriately classified. PAYE is not assigned to 2410. No automatic settings updates.
 
-- Standard monthly payroll, 12/13/14 salary payments. Ordinary salary and cash earnings are treated as taxable and insurable; non-taxable reimbursements are separate and must be properly classified.
-- SI monthly and annual ceilings are enforced; enter cumulative insurable earnings from prior pay periods. For exceptional remuneration (bonus/13th/14th/commission spanning periods), confirm the available insured allocation and enter an override if the normal monthly cap is not appropriate. The annual forecast is an estimate.
-- GESY annual ceiling uses the supplied prior taxable GESY earnings and separate employer/employee rates. Social cohesion is not capped.
-- Holiday Fund applies only where required. Rate 0 is an assumption until exemption confirmed; check actual entitlement/rate and treatment of holiday earnings and contribution allocation. PAYE may need manual correction.
-- PAYE is estimated using progressive tax, annualised standard salary and capped eligible contributions. Exceptional earnings, part-year employment, prior-period corrections, multiple employers/income sources, first-employment relief, family/housing allowances and special tax regimes require accountant review. Enter only independently verified annual TD59A deductions in the appropriate buckets. Complex cases should use a confirmed period PAYE override. No eligibility inference is made.
-- Employer and employee provident fund rates are configurable, but tax deductibility depends on approved arrangements. No automatic statutory submissions, e-filing, payroll journals, minimum wage, leave or employment law compliance checks.
-- No encryption or access controls for optional local-storage records or JSON exports. Do not treat this as a secure multi-user payroll database. Excel exports contain entered identifiers; share securely.
-- The supplied workbook's three-column-group structure is retained; the mistaken 1.2% training / 0.5% redundancy formulas are corrected. No employee personal details from the supplied workbook are embedded.
-- Test against official payroll software before production or filing. New tax-year limits must be implemented and verified before using other years.
+## Posting controls
+- Account codes checked from actual chart of accounts, not item names alone.
+- Base currency EUR confirmation; foreign-currency employees excluded. Employee chosen from Manager is authoritative.
+- Explicit two-step validation and user confirmation. Accounting posting date is period-end; payout date is only shown on standalone payslip.
+- Checks for any existing payslip for the employee/month, including manual slips; blocks duplicates rather than overwriting. Deterministic UUID and reference. Native PUT endpoint is create-or-update; never intentionally updates existing record. Concurrent writes by another session cannot be fully locked by this client; single operator recommended. After any timeout, check native Payslips before retry.
+- Reloads current employees/items/chart immediately before submission; checks parent business context. Reads the record back and checks employee/date/line values before reporting success. No actual payments, filing or sending payslips.
+- No Manager API test credentials were provided. Mock mapping and tax engine tests passed; not live-tested. May require adjustment for the particular Manager version's API serialization, proxy or permissions.
 
-## Files
+## API basis
 
-- index.html — interface
-- styles.css — responsive layout and print
-- payroll.js — computation engine
-- xlsx.js — browser Excel export
-- app.js — UI, local draft history, backup and import
-- tests.js — Node calculation regression tests
+API4 source at Manager-io/Manager commit 8556e79d25d2b021d2196d9eb5a00cc4c345b259: ManagerServer/Model/Payslip.cs, Employee.cs, PayslipEarningsItem.cs, PayslipDeductionItem.cs, PayslipContributionItem.cs, ProfitAndLossStatementAccount.cs, BalanceSheetAccount.cs; API/Businesses/Business/PutObjectEndpoint.cs and GetObjectBatchEndpoint.cs. Documented API4 payslip endpoints: https://forum.manager.io/t/http-429-on-put-api2-payslip-form-rate-limit-policy-for-batch-payroll-operations/67753
+
+Read endpoints: /api4/employee-batch, /api4/payslip-earnings-item-batch, /api4/payslip-deduction-item-batch, /api4/payslip-contribution-item-batch, /api4/profit-and-loss-statement-account-batch, /api4/balance-sheet-account-batch, /api4/payslip-batch. Write: PUT /api4/payslip with {Key, Value}. Parent iframe bridge matches requestId, source and origin.
+
+## Tax sources and scope
+
+2026 only; regular monthly Cyprus employment. See payroll.js for 2026 rates. Sources: https://sisweb.mlsi.gov.cy/anotato2025/ (2026 ceiling), https://www.gov.cy/mof-tax/en/documents/forologiki-dilosi-eisodimatos-atomoy/ (tax bands), https://www.gov.cy/media/sites/167/2026/01/TD59A-_-2026_English.pdf (TD59A), https://www.businessincyprus.gov.cy/doing-business-in-cyprus/running-and-growing-your-business/ (contributions), https://www.gesy.org.cy/ (GESY).
+
+PAYE and annual SI forecasts are estimates. Review year-to-date income bases, bonus allocations, TD59A allowances and unusual circumstances. For exceptional pay and Holiday Fund use independently verified PAYE override. Enter verified holiday fund rate or confirm exemption. No eligibility inference, statutory submissions, wage compliance check, automatic YTD retrieval, pension relief or tax-year switching. Use official payroll records and qualified review before posting.
+
+## v1.2 — Existing native payslips
+
+Click **Existing payslips** inside the installed extension. CYPay requests the active business's employees, payslip items and posted payslips via the same iframe API. Filter by employee, year, month and reference; click View to open a read-only payslip, with stored earnings, deductions, employer contributions and calculated net/cost totals. Print / PDF is available. Historical data is not re-rated with 2026 taxes; prior years are read-only. For foreign currency, two-decimal amounts are provisional, and aggregate monetary totals are suppressed if filtered records include other/unverified currencies. These figures are not payment reconciliation; actual net amounts disbursed need separate payment records. No edit, delete, copy or automatic posting is performed for historical entries. Use + New payslip to create a reviewed 2026 entry as described above; refresh history after posting.
+
+Deployment for an isolated release: create a `1.2` folder at your GitHub Pages root and upload all contents into it; use `https://andreasair.github.io/cypay/1.2/` only after verifying Pages publishes the folder. To update the stable endpoint, replace all matching root files. Source assets use versioned cache query strings.

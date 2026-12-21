@@ -19,7 +19,7 @@ function render(){
  $('annual').innerHTML=[['Projected annual gross',r.projectedGross],['Deductible contributions (20% limit)',r.annualDeduction],['Chargeable income',r.taxable],['Estimated annual tax',r.annualTax],['This payslip SI base',r.siBase],['This payslip GESY base',r.ghsBase]].map(([k,v])=>'<div class="annualrow"><span>'+esc(k)+'</span><b>'+eur(v)+'</b></div>').join('');
  const invalid=r.net<0;$('print').disabled=$('excel').disabled=$('save').disabled=invalid;return {p,r};
 }
-const KEY='cypay-v1-drafts';let records=[];try{const q=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(q))records=q;}catch{}
+const KEY='cypay-v1-drafts';let records=[];try{if(window.parent===window){const q=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(q))records=q;}}catch{}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(records));return true;}catch{alert('Local storage is unavailable or full. Export a JSON backup instead.');return false;}}
 function valid(){const a=render();if(!a||!form.reportValidity()||a.r.net<0)return null;return a;}
 function saveBlob(name,blob){let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1200);}
