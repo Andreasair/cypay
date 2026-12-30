@@ -58,8 +58,36 @@
 #historyLogoControl{margin-bottom:8px}#historyLogoStatus{margin:4px 0}
 @media print{#historyLogoControl,#historyLogoStatus{display:none!important}.classic-slip .net-pay-box{background:#c6c6c6!important;color:#000!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
+/* v2.8 - spacious A4 portrait layout; shared by preview, print and Save PDF. */
+.classic-slip{font-size:12px;line-height:1.4}
+.classic-slip .ref-letterhead{min-height:148px;padding:20px 14px;align-items:start;font-size:12px}
+.classic-slip .ref-letterhead strong{font-size:15px}
+.classic-slip .ref-brand{gap:12px}
+.classic-slip .ref-logo{max-width:175px;max-height:80px}
+.classic-slip .ref-title{padding:9px 0;font-size:14px;letter-spacing:.65em}
+.classic-slip .ref-identity{min-height:154px;padding:21px 10px 24px;font-size:11px}
+.classic-slip .ref-employee strong{font-size:14px;margin-bottom:16px}
+.classic-slip .ref-identity dl{gap:9px 5px}
+.classic-slip .ref-table th,.classic-slip .ref-table td{font-size:10px;padding:10px 3px;line-height:1.25;vertical-align:middle}
+.classic-slip .ref-table td.amount{font-size:10px}
+.classic-slip .ref-table .ref-total-band th{padding:7px 3px}
+.classic-slip .ref-table .ref-total-values td{padding:10px 3px}
+.classic-slip .net-pay-box{margin-top:19px;min-height:58px;padding:12px 14px;font-size:15px}
+.classic-slip .net-pay-box strong{font-size:24px}
+.classic-slip .signatures{margin-top:58px;font-size:12px;margin-bottom:8px}
+.classic-slip .signatures div{width:37%;padding-top:8px}
+.classic-slip .signatures b{margin-top:5px}
+@media print{
+  @page{size:A4 portrait;margin:8mm}
+  .classic-slip{width:100%;min-width:0;max-width:none;break-inside:avoid}
+  .classic-slip .ref-letterhead{min-height:148px;font-size:12px}
+  .classic-slip .ref-identity{min-height:154px}
+  .classic-slip .net-pay-box strong{font-size:24px}
+  .classic-slip .signatures{margin-top:58px}
+}
+
 </style></head><body>
-<header class="top"><div class="brand"><div class="mark">CY</div><div><strong>CYPay<span>.</span></strong><small>CYPRUS PAYROLL · v2.7</small></div></div><div class="topright"><span id="taxYear">Tax year 2026</span><button id="backup" class="secondary">Export records</button><label class="file secondary">Import<input id="restore" type="file" accept=".json,application/json"></label></div></header>
+<header class="top"><div class="brand"><div class="mark">CY</div><div><strong>CYPay<span>.</span></strong><small>CYPRUS PAYROLL · v2.8</small></div></div><div class="topright"><span id="taxYear">Tax year 2026</span><button id="backup" class="secondary">Export records</button><label class="file secondary">Import<input id="restore" type="file" accept=".json,application/json"></label></div></header>
 <main><div class="intro"><div><h1>Payroll workspace</h1><p>Calculate salary, statutory contributions and generate payslips.</p></div><div class="actions"><button id="statTab" class="secondary" type="button">Electronic submissions</button><button id="historyTab" class="secondary" type="button">Existing payslips</button><button id="new" type="button">+ New payslip</button></div></div>
 <section id="statPanel" hidden><div class="previewhead"><div><h2>Electronic submissions</h2><p id="statStatus" role="status">Select a return and load existing Manager payslips.</p></div><button id="statLoad" type="button">Load payroll</button></div>
 <div class="fields stat-filters"><label>Return<select id="statType"><option value="monthly">Monthly T.D.7 – Tax For All</option><option value="annual">Annual T.D.7 – Tax For All</option><option value="sis">Social Insurance – SISnet</option></select></label><label>Year<input id="statYear" type="number" min="2025" max="2090" value="2026"></label><label id="statMonthWrap">Month<select id="statMonth"></select></label></div>
@@ -182,31 +210,31 @@ function exportPayslip(p,r,ytd=null,layout=null,currency='EUR',ytdNote=''){
  };
  const blank=v=>v||'—';
  const address=[p.companyAddress||'', 'TIN: '+(p.companyTaxId||'—')].filter(Boolean).join('\n');
- rows.push(row(1,[...merge(1,0,4,p.company||'Company',18),...merge(1,5,8,address,19)],Math.max(hasLogo?86:56,14*(address.split('\n').length+1))));
- rows.push(row(2,merge(2,0,8,'P A Y S L I P',6),19));
+ rows.push(row(1,[...merge(1,0,4,p.company||'Company',18),...merge(1,5,8,address,19)],Math.max(hasLogo?112:104,16*(address.split('\n').length+1))));
+ rows.push(row(2,merge(2,0,8,'P A Y S L I P',6),27));
  const detailRows=[
  ['Employee ID',p.employeeId,'Gross earnings',current.gross==null?'—':fmt(current.gross)],
  ['Social Ins. No',p.siNo,'Total cost',current.cost==null?'—':fmt(current.cost)],
  ['Start date',dateName(p.startDate),'Payment date',dateName(p.payDate)],
  ['Currency',currency,'Payroll month',periodName(p.period)]
  ];
- for(let j=0;j<detailRows.length;j++){const i=3+j,[l,v,l2,v2]=detailRows[j];rows.push(row(i,[...merge(i,0,2,j===0?fullName:j===1?(p.employeeAddress||''):'',j===0?2:0),...merge(i,3,3,l,2),...merge(i,4,4,blank(v),0),...merge(i,5,6,l2,2),...merge(i,7,8,blank(v2),0)],j===1?32:19));}
+ for(let j=0;j<detailRows.length;j++){const i=3+j,[l,v,l2,v2]=detailRows[j];rows.push(row(i,[...merge(i,0,2,j===0?fullName:j===1?(p.employeeAddress||''):'',j===0?2:0),...merge(i,3,3,l,2),...merge(i,4,4,blank(v),0),...merge(i,5,6,l2,2),...merge(i,7,8,blank(v2),0)],j===1?34:28));}
  let i=7;
  if(p.location||p.businessArea){rows.push(row(i,[...merge(i,0,2,'Location',2),...merge(i,3,8,blank(p.location),0)],18));i++;rows.push(row(i,[...merge(i,0,2,'Business area',2),...merge(i,3,8,blank(p.businessArea),0)],18));i++;}
- rows.push(row(i,[...letters].map((c,j)=>str(c+i,j%3===0?['Earnings','Deductions','Contributions'][Math.floor(j/3)]:j%3===1?'Period':'To Date',3)),22));i++;
+ rows.push(row(i,[...letters].map((c,j)=>str(c+i,j%3===0?['Earnings','Deductions','Contributions'][Math.floor(j/3)]:j%3===1?'Period':'To Date',3)),28));i++;
  const valueCell=(ref,v,style)=>v==null?str(ref,v===null?'—':'',style):num(ref,v===0?0:v,style);
  for(const entry of referenceRows(current,ytd)){
-  const cells=[];entry.cells.forEach(([label,period,toDate],j)=>{const k=j*3;cells.push(str(letters[k]+i,referenceLabel(label),5),valueCell(letters[k+1]+i,period,1),valueCell(letters[k+2]+i,toDate,1));});rows.push(row(i++,cells,20));
+  const cells=[];entry.cells.forEach(([label,period,toDate],j)=>{const k=j*3;cells.push(str(letters[k]+i,referenceLabel(label),5),valueCell(letters[k+1]+i,period,1),valueCell(letters[k+2]+i,toDate,1));});rows.push(row(i++,cells,33));
  }
- rows.push(row(i,[...merge(i,0,8,'T  O  T  A  L  S',6)],19));i++;
- const totals=referenceTotals(current,ytd),totalCells=[];totals.forEach(([label,period,toDate],j)=>{const k=j*3;totalCells.push(str(letters[k]+i,label,12),valueCell(letters[k+1]+i,period,j===3?4:17),valueCell(letters[k+2]+i,toDate,j===3?4:17));});rows.push(row(i++,totalCells,25));
+ rows.push(row(i,[...merge(i,0,8,'T  O  T  A  L  S',6)],25));i++;
+ const totals=referenceTotals(current,ytd),totalCells=[];totals.forEach(([label,period,toDate],j)=>{const k=j*3;totalCells.push(str(letters[k]+i,label,12),valueCell(letters[k+1]+i,period,j===3?4:17),valueCell(letters[k+2]+i,toDate,j===3?4:17));});rows.push(row(i++,totalCells,34));
  if(ytdNote&&!ytd){rows.push(row(i,merge(i,0,8,ytdNote,11),27));i++;}
  if(p.notes){const h=Math.min(180,Math.max(30,14*Math.ceil(String(p.notes).length/95)+12));rows.push(row(i,merge(i,0,8,'Notes: '+p.notes,0),h));i++;}
  if(reimbursementNote(current)){rows.push(row(i,merge(i,0,8,reimbursementNote(current),11),20));i++;}
- rows.push(row(i,[...merge(i,0,5,'NET PAY',10),...merge(i,6,8,current.net==null?'—':current.net,currency==='EUR'&&current.net!=null?13:16,current.net!=null)],34));i++;
- rows.push(row(i++,[],25));
- rows.push(row(i,[...merge(i,0,2,'Employer signature',14),...merge(i,6,8,'Employee signature',14)],18));i++;
- rows.push(row(i,[...merge(i,0,2,p.company||'Company',9),...merge(i,6,8,fullName,9)],26));
+ rows.push(row(i,[...merge(i,0,5,'NET PAY',10),...merge(i,6,8,current.net==null?'—':current.net,currency==='EUR'&&current.net!=null?13:16,current.net!=null)],44));i++;
+ rows.push(row(i++,[],45));
+ rows.push(row(i,[...merge(i,0,2,'Employer signature',14),...merge(i,6,8,'Employee signature',14)],23));i++;
+ rows.push(row(i,[...merge(i,0,2,p.company||'Company',9),...merge(i,6,8,fullName,9)],29));
  const lastRow=i;
  // Same monochrome hierarchy as the PDF: black bars, grey headings/totals, thin grey grid.
  const font=(size,name='Arial',bold=false,color='FF000000')=>'<font>'+(bold?'<b/>':'')+'<sz val="'+size+'"/><color rgb="'+color+'"/><name val="'+name+'"/></font>';
