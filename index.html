@@ -52,8 +52,14 @@
 
 #statPanel .stat-filters{margin-top:14px}#statPanel .stat-table input:not([type=checkbox]){width:125px;min-width:100px;margin:3px 0;padding:7px}#statPanel .stat-table select{width:106px;margin:2px 0;padding:5px}#statPanel .stat-table td{white-space:normal;vertical-align:top}#statPanel .stat-table .bad{font-size:11px;color:#a03928;max-width:230px}#statPanel .stat-table label{font-size:11px;display:block;margin:4px 0}#statPanel .stat-table .check{display:flex;align-items:center;gap:4px}#statPanel .actions{align-items:center;flex-wrap:wrap}#statPanel .actions a{color:var(--teal)}@media print{#statPanel{display:none!important}}
 
+.classic-slip .net-pay-box{background:#c6c6c6;color:#000;border:1px solid #111}
+.ref-tin{margin-top:5px;font-weight:400}.ref-tin b{font-weight:700}
+.classic-slip .ref-identity{grid-template-columns:41% 29% 30%}
+#historyLogoControl{margin-bottom:8px}#historyLogoStatus{margin:4px 0}
+@media print{#historyLogoControl,#historyLogoStatus{display:none!important}.classic-slip .net-pay-box{background:#c6c6c6!important;color:#000!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
 </style></head><body>
-<header class="top"><div class="brand"><div class="mark">CY</div><div><strong>CYPay<span>.</span></strong><small>CYPRUS PAYROLL · v2.6</small></div></div><div class="topright"><span id="taxYear">Tax year 2026</span><button id="backup" class="secondary">Export records</button><label class="file secondary">Import<input id="restore" type="file" accept=".json,application/json"></label></div></header>
+<header class="top"><div class="brand"><div class="mark">CY</div><div><strong>CYPay<span>.</span></strong><small>CYPRUS PAYROLL · v2.7</small></div></div><div class="topright"><span id="taxYear">Tax year 2026</span><button id="backup" class="secondary">Export records</button><label class="file secondary">Import<input id="restore" type="file" accept=".json,application/json"></label></div></header>
 <main><div class="intro"><div><h1>Payroll workspace</h1><p>Calculate salary, statutory contributions and generate payslips.</p></div><div class="actions"><button id="statTab" class="secondary" type="button">Electronic submissions</button><button id="historyTab" class="secondary" type="button">Existing payslips</button><button id="new" type="button">+ New payslip</button></div></div>
 <section id="statPanel" hidden><div class="previewhead"><div><h2>Electronic submissions</h2><p id="statStatus" role="status">Select a return and load existing Manager payslips.</p></div><button id="statLoad" type="button">Load payroll</button></div>
 <div class="fields stat-filters"><label>Return<select id="statType"><option value="monthly">Monthly T.D.7 – Tax For All</option><option value="annual">Annual T.D.7 – Tax For All</option><option value="sis">Social Insurance – SISnet</option></select></label><label>Year<input id="statYear" type="number" min="2025" max="2090" value="2026"></label><label id="statMonthWrap">Month<select id="statMonth"></select></label></div>
@@ -61,18 +67,18 @@
 <div id="statTotals" class="history-totals"></div><p id="statNotes" class="hint"></p><div id="statRows" class="history-scroll"></div>
 <label class="check" id="statCurrencyNote" hidden><input type="checkbox" id="statCurrencyConfirm"> Manager did not return a currency code. I confirm the business base currency is EUR.</label><label class="check" style="margin:15px 0"><input id="statConfirm" type="checkbox"> I confirm this is complete private-sector ordinary payroll, the recorded dates match the return period, and the fields and amounts below are accurate.</label>
 <div class="actions"><button id="statDownload" type="button">Download XML</button><a id="statPortal" target="_blank" rel="noopener noreferrer" href="https://taxforall.mof.gov.cy/">Open Tax For All</a></div>
-<p class="hint">XML is created locally. No government submission or Manager posting is performed. Exceptional payroll (e.g. prior-year bonuses, non-standard earnings, separate director fees, pensioners) requires review and may need a separate return.</p></div></section><section id="historyPanel" hidden><div class="previewhead"><div><h2>Existing Manager payslips</h2><p id="historyStatus">Load posted payslips from this business. No changes will be made.</p></div><button id="historyLoad" type="button">Load / refresh</button></div><div id="historyFilters" hidden><div class="fields"><label>Employee<select id="historyEmployee"><option value="">All employees</option></select></label><label>Year<select id="historyYear"><option value="">All years</option></select></label><label>Month<select id="historyMonth"><option value="">All months</option></select></label><label>Reference / search<input id="historySearch" type="search" placeholder="Search reference, description or employee"></label></div><div id="historyTotals" class="history-totals"></div><div id="historyList" class="history-scroll"></div><div class="actions" id="historyPages"></div></div><div id="historyDetail" hidden><div class="previewhead"><h2>Posted payslip detail</h2><div class="actions"><button class="secondary" id="historyBack" type="button">Back to list</button><button id="historyExcel" type="button" class="secondary">Excel ↓</button><button id="historyPrint" type="button">Print / PDF</button></div></div><div id="historySheet"></div></div></section><div id="createPanel"><section id="managerPanel" class="manager-panel"><div class="previewhead"><div><h2>Manager.io connection</h2><p id="managerStatus">Open CYPay from the active business to load employees and payslip items.</p></div><button id="managerConnect" type="button">Load business</button></div><div id="managerSetup" hidden><div class="fields"><label>Active employee<select id="managerEmployee"><option value="">Select employee</option></select></label><label>Base currency<select id="managerCurrency"><option value="">Detect from Manager</option><option value="EUR">EUR</option><option value="OTHER">Other currency (unsupported)</option></select></label></div><details class="panel"><summary>Payslip item mapping</summary><div id="managerMapping"></div></details></div></section><div class="metrics"><article><small>GROSS EARNINGS</small><strong id="grossKpi">—</strong></article><article class="highlight"><small>NET PAY</small><strong id="netKpi">—</strong></article><article><small>EMPLOYER CONTRIBUTIONS</small><strong id="contribKpi">—</strong></article><article><small>TOTAL EMPLOYER COST</small><strong id="costKpi">—</strong></article></div>
+<p class="hint">XML is created locally. No government submission or Manager posting is performed. Exceptional payroll (e.g. prior-year bonuses, non-standard earnings, separate director fees, pensioners) requires review and may need a separate return.</p></div></section><section id="historyPanel" hidden><div class="previewhead"><div><h2>Existing Manager payslips</h2><p id="historyStatus">Load posted payslips from this business. No changes will be made.</p></div><button id="historyLoad" type="button">Load / refresh</button></div><div id="historyFilters" hidden><div class="fields"><label>Employee<select id="historyEmployee"><option value="">All employees</option></select></label><label>Year<select id="historyYear"><option value="">All years</option></select></label><label>Month<select id="historyMonth"><option value="">All months</option></select></label><label>Reference / search<input id="historySearch" type="search" placeholder="Search reference, description or employee"></label></div><div id="historyTotals" class="history-totals"></div><div id="historyList" class="history-scroll"></div><div class="actions" id="historyPages"></div></div><div id="historyDetail" hidden><div class="previewhead"><h2>Posted payslip detail</h2><div class="actions"><button class="secondary" id="historyBack" type="button">Back to list</button><button id="historyExcel" type="button" class="secondary">Excel ↓</button><button id="historyPrint" type="button">Print</button><button id="historySavePdf" type="button" class="secondary">Save PDF ↓</button></div></div><p id="historyLogoStatus" class="hint"></p><label class="file secondary" id="historyLogoControl">Load invoice logo<input type="file" id="historyLogoFile" accept="image/png,image/jpeg,image/gif,image/webp"></label><div id="historySheet"></div></div></section><div id="createPanel"><section id="managerPanel" class="manager-panel"><div class="previewhead"><div><h2>Manager.io connection</h2><p id="managerStatus">Open CYPay from the active business to load employees and payslip items.</p></div><button id="managerConnect" type="button">Load business</button></div><div id="managerSetup" hidden><div class="fields"><label>Active employee<select id="managerEmployee"><option value="">Select employee</option></select></label><label>Base currency<select id="managerCurrency"><option value="">Detect from Manager</option><option value="EUR">EUR</option><option value="OTHER">Other currency (unsupported)</option></select></label></div><details class="panel"><summary>Payslip item mapping</summary><div id="managerMapping"></div></details></div></section><div class="metrics"><article><small>GROSS EARNINGS</small><strong id="grossKpi">—</strong></article><article class="highlight"><small>NET PAY</small><strong id="netKpi">—</strong></article><article><small>EMPLOYER CONTRIBUTIONS</small><strong id="contribKpi">—</strong></article><article><small>TOTAL EMPLOYER COST</small><strong id="costKpi">—</strong></article></div>
 <div class="workspace"><form id="form" autocomplete="off">
 <section><h2>Company & employee</h2><div class="fields">
 <label>Company name<input name="company" required placeholder="Company Ltd"></label><label>TIN<input name="companyTaxId"></label>
 <label>First name<input name="firstName" required></label><label>Surname<input name="surname" required></label><label>Social Insurance Number<input name="siNo"></label><label>Employee ID<input name="employeeId"></label>
 <label>Employment start date<input type="date" name="startDate"></label><label>Pay period<input type="month" name="period" required min="2026-01" max="2027-12" value="2026-12"></label><label>Payment date<input type="date" name="payDate" value="2026-12-31" required></label><label>Salary payments / year<select name="payments"><option>12</option><option>13</option><option>14</option></select></label>
-</div><details class="panel" style="margin-top:12px;padding:10px"><summary>Payslip address & work details</summary><div class="fields"><label>Company logo (fallback)<input type="file" id="manualCompanyLogo" accept="image/png,image/jpeg,image/gif,image/webp"></label><label>Company API<button type="button" class="secondary" id="copyCompanyDiagnostics">Copy diagnostics</button></label><p id="logoStatus" class="hint" style="grid-column:1/-1"></p><textarea id="companyDiagnostics" readonly hidden style="grid-column:1/-1" rows="5"></textarea><label>Company address<textarea name="companyAddress" rows="2" maxlength="240"></textarea></label><label>Employee address<textarea name="employeeAddress" rows="2" maxlength="240"></textarea></label><label>Location<input name="location" maxlength="90"></label><label>Business area<input name="businessArea" maxlength="120"></label></div></details></section>
+</div><details class="panel" style="margin-top:12px;padding:10px"><summary>Payslip address & work details</summary><div class="fields"><label>Company logo (fallback)<input type="file" id="manualCompanyLogo" accept="image/png,image/jpeg,image/gif,image/webp"></label><label>Invoice logo (image URL data)<textarea id="invoiceLogoData" rows="2" placeholder="Paste data:image/…;base64,… (optional)"></textarea><button type="button" class="secondary" id="applyInvoiceLogo">Use invoice logo</button></label><label>Company API<button type="button" class="secondary" id="copyCompanyDiagnostics">Copy logo diagnostics</button></label><p id="logoStatus" class="hint" style="grid-column:1/-1"></p><textarea id="companyDiagnostics" readonly hidden style="grid-column:1/-1" rows="5"></textarea><label>Company address<textarea name="companyAddress" rows="2" maxlength="240"></textarea></label><label>Employee address<textarea name="employeeAddress" rows="2" maxlength="240"></textarea></label><label>Location<input name="location" maxlength="90"></label><label>Business area<input name="businessArea" maxlength="120"></label></div></details></section>
 <section><h2>Earnings & deductions</h2><div class="fields" id="amounts"></div></section>
 <details class="panel"><summary>Tax and contribution settings</summary><div class="fields" id="advanced"></div><label class="check"><input type="checkbox" name="td59"> Signed TD59A and verified additional allowances</label><p class="hint">Enter only documented eligible allowances. Provide year-to-date contribution bases, not amounts withheld. Set verified SI and PAYE overrides for exceptional pay or complex employment.</p></details>
 <details class="panel"><summary>Notes</summary><label>Notes<textarea name="notes" rows="3"></textarea></label><div class="storage"><button type="button" class="secondary" id="save">Save payslip locally</button><button type="button" class="secondary" id="clear">Delete all local records</button></div><p class="hint">Payroll data is sensitive. Saving is optional and stores unencrypted records on this browser only. Use a private device.</p><div id="records"></div></details>
 </form>
-<div class="right"><section class="preview"><div class="previewhead"><div><h2>Payslip preview</h2><button class="secondary" type="button" id="refreshYtd" style="font-size:11px;padding:4px 8px">Refresh YTD</button><p id="previewYear">2026 · EUR · Payroll calculation</p></div><div class="actions"><button id="print" class="secondary">Print / PDF</button><button id="excel">Excel ↓</button></div></div><div id="managerPosting" hidden><div class="post-actions"><button type="button" id="managerPost" disabled>Create payslip in Manager</button><div id="postingStatus" role="status" aria-live="polite"></div></div></div><div id="error" role="alert"></div><div id="warnings" role="status"></div><div id="sheet"></div></section>
+<div class="right"><section class="preview"><div class="previewhead"><div><h2>Payslip preview</h2><button class="secondary" type="button" id="refreshYtd" style="font-size:11px;padding:4px 8px">Refresh YTD</button><p id="previewYear">2026 · EUR · Payroll calculation</p></div><div class="actions"><button id="print" class="secondary">Print</button><button id="savePdf" type="button" class="secondary">Save PDF ↓</button><button id="excel">Excel ↓</button></div></div><div id="managerPosting" hidden><div class="post-actions"><button type="button" id="managerPost" disabled>Create payslip in Manager</button><div id="postingStatus" role="status" aria-live="polite"></div></div></div><div id="error" role="alert"></div><div id="warnings" role="status"></div><div id="sheet"></div></section>
 <section><h2>Annual PAYE estimate</h2><div id="annual"></div></section>
 <details class="panel"><summary id="ratesTitle">2026 rates &amp; sources</summary><div id="sources"></div></details></div></div></div></main>
 <script>
@@ -175,13 +181,14 @@ function exportPayslip(p,r,ytd=null,layout=null,currency='EUR',ytdNote=''){
   return [numeric?num(letters[first]+i,value,style):str(letters[first]+i,value,style),...Array.from({length:last-first},(_,j)=>str(letters[first+j+1]+i,'',style))];
  };
  const blank=v=>v||'—';
- rows.push(row(1,[...merge(1,hasLogo?2:0,4,p.company||'Company',2),...merge(1,5,8,p.companyAddress||'',0)],hasLogo?62:48));
+ const address=[p.companyAddress||'', 'TIN: '+(p.companyTaxId||'—')].filter(Boolean).join('\n');
+ rows.push(row(1,[...merge(1,0,4,p.company||'Company',18),...merge(1,5,8,address,19)],Math.max(hasLogo?86:56,14*(address.split('\n').length+1))));
  rows.push(row(2,merge(2,0,8,'P A Y S L I P',6),19));
  const detailRows=[
  ['Employee ID',p.employeeId,'Gross earnings',current.gross==null?'—':fmt(current.gross)],
- ['Social Ins. No',p.siNo,'Payment date',dateName(p.payDate)],
- ['Start date',dateName(p.startDate),'Payroll month',periodName(p.period)],
- ['TIN',p.companyTaxId,'Currency',currency]
+ ['Social Ins. No',p.siNo,'Total cost',current.cost==null?'—':fmt(current.cost)],
+ ['Start date',dateName(p.startDate),'Payment date',dateName(p.payDate)],
+ ['Currency',currency,'Payroll month',periodName(p.period)]
  ];
  for(let j=0;j<detailRows.length;j++){const i=3+j,[l,v,l2,v2]=detailRows[j];rows.push(row(i,[...merge(i,0,2,j===0?fullName:j===1?(p.employeeAddress||''):'',j===0?2:0),...merge(i,3,3,l,2),...merge(i,4,4,blank(v),0),...merge(i,5,6,l2,2),...merge(i,7,8,blank(v2),0)],j===1?32:19));}
  let i=7;
@@ -203,13 +210,13 @@ function exportPayslip(p,r,ytd=null,layout=null,currency='EUR',ytdNote=''){
  const lastRow=i;
  // Same monochrome hierarchy as the PDF: black bars, grey headings/totals, thin grey grid.
  const font=(size,name='Arial',bold=false,color='FF000000')=>'<font>'+(bold?'<b/>':'')+'<sz val="'+size+'"/><color rgb="'+color+'"/><name val="'+name+'"/></font>';
- const fonts=[font(8.5),font(8.5,'Arial',true),font(8.5,'Arial',true),font(10,'Arial',true),font(11,'Arial',true),font(9,'Arial',true),font(12,'Arial',true,'FFFFFFFF'),font(17,'Arial',true,'FFFFFFFF'),font(8,'Arial',false,'FF444444')];
+ const fonts=[font(8.5),font(8.5,'Arial',true),font(8.5,'Arial',true),font(10,'Arial',true),font(11,'Arial',true),font(9,'Arial',true),font(12,'Arial',true,'FF000000'),font(17,'Arial',true,'FF000000'),font(8,'Arial',false,'FF444444')];
  const solid=color=>'<fill><patternFill patternType="solid"><fgColor rgb="'+color+'"/><bgColor indexed="64"/></patternFill></fill>';
  const edge=(side,color)=>'<'+side+' style="thin"><color rgb="'+color+'"/></'+side+'>';
  const borders=['<border><left/><right/><top/><bottom/><diagonal/></border>','<border>'+['left','right'].map(side=>edge(side,'FF444444')).join('')+'<diagonal/></border>','<border><left/><right/>'+edge('top','FF555555')+'<bottom/><diagonal/></border>'];
  const xf=(fontId=0,fillId=3,borderId=0,numFmtId=0,align='left',wrap=true)=>'<xf numFmtId="'+numFmtId+'" fontId="'+fontId+'" fillId="'+fillId+'" borderId="'+borderId+'" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyNumberFormat="1" applyAlignment="1"><alignment horizontal="'+align+'" vertical="center" wrapText="'+(wrap?1:0)+'"/></xf>';
- const xfs=[xf(),xf(0,3,1,164,'right',false),xf(1),xf(2,2,1,0,'center'),xf(1,2,1,164,'right',false),xf(0,3,1),xf(3,2,1,0,'center'),xf(4,3,0,0,'center'),xf(5,3,0,0,'center'),xf(5),xf(6,4),xf(8),xf(1,2,1),xf(7,4,0,165,'right',false),xf(0,3,2),xf(0,2,1,164,'right',false),xf(7,4,0,164,'right',false),xf(1,3,1,164,'right',false)];
- const styles=xml+'<styleSheet xmlns="'+ns+'"><numFmts count="2"><numFmt numFmtId="164" formatCode="#,##0.00;-#,##0.00"/><numFmt numFmtId="165" formatCode="&quot;€&quot;#,##0.00;-&quot;€&quot;#,##0.00"/></numFmts><fonts count="'+fonts.length+'">'+fonts.join('')+'</fonts><fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+solid('FFC6C6C6')+solid('FFFFFFFF')+solid('FF000000')+'</fills><borders count="'+borders.length+'">'+borders.join('')+'</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="'+xfs.length+'">'+xfs.join('')+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+ const xfs=[xf(),xf(0,3,1,164,'right',false),xf(1),xf(2,2,1,0,'center'),xf(1,2,1,164,'right',false),xf(0,3,1),xf(3,2,1,0,'center'),xf(4,3,0,0,'center'),xf(5,3,0,0,'center'),xf(5),xf(6,4),xf(8),xf(1,2,1),xf(7,4,0,165,'right',false),xf(0,3,2),xf(0,2,1,164,'right',false),xf(7,4,0,164,'right',false),xf(1,3,1,164,'right',false),xf(1).replace('vertical="center"','vertical="top"'),xf().replace('vertical="center"','vertical="top"')];
+ const styles=xml+'<styleSheet xmlns="'+ns+'"><numFmts count="2"><numFmt numFmtId="164" formatCode="#,##0.00;-#,##0.00"/><numFmt numFmtId="165" formatCode="&quot;€&quot;#,##0.00;-&quot;€&quot;#,##0.00"/></numFmts><fonts count="'+fonts.length+'">'+fonts.join('')+'</fonts><fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+solid('FFC6C6C6')+solid('FFFFFFFF')+solid('FFC6C6C6')+'</fills><borders count="'+borders.length+'">'+borders.join('')+'</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="'+xfs.length+'">'+xfs.join('')+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
  const files={
  '[Content_Types].xml':xml+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>',
  '_rels/.rels':xml+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+rel+'/officeDocument" Target="xl/workbook.xml"/></Relationships>',
@@ -227,7 +234,7 @@ function exportPayslip(p,r,ytd=null,layout=null,currency='EUR',ytdNote=''){
    files['xl/worksheets/_rels/sheet1.xml.rels']=xml+'<Relationships xmlns="'+relationships+'"><Relationship Id="rId1" Type="'+rel+'/drawing" Target="../drawings/drawing1.xml"/></Relationships>';
    files['xl/drawings/_rels/drawing1.xml.rels']=xml+'<Relationships xmlns="'+relationships+'"><Relationship Id="rId1" Type="'+rel+'/image" Target="../media/logo.png"/></Relationships>';
    files['xl/media/logo.png']=binary;
-   files['xl/drawings/drawing1.xml']=xml+'<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="'+rel+'"><xdr:oneCellAnchor><xdr:from><xdr:col>0</xdr:col><xdr:colOff>38100</xdr:colOff><xdr:row>0</xdr:row><xdr:rowOff>38100</xdr:rowOff></xdr:from><xdr:ext cx="'+cx+'" cy="'+cy+'"/><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="1" name="Company logo"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr><xdr:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+cx+'" cy="'+cy+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor></xdr:wsDr>';
+   files['xl/drawings/drawing1.xml']=xml+'<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="'+rel+'"><xdr:oneCellAnchor><xdr:from><xdr:col>0</xdr:col><xdr:colOff>38100</xdr:colOff><xdr:row>0</xdr:row><xdr:rowOff>228600</xdr:rowOff></xdr:from><xdr:ext cx="'+cx+'" cy="'+cy+'"/><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="1" name="Company logo"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr><xdr:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+cx+'" cy="'+cy+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor></xdr:wsDr>';
   }
  }
  return zipStore(files);
@@ -282,7 +289,7 @@ function safeLogo(raw,depth=0){
   const bytes=ArrayBuffer.isView(raw)?new Uint8Array(raw.buffer,raw.byteOffset,raw.byteLength):Uint8Array.from(raw);
   if(bytes.length>5e6)return '';let str='';for(let i=0;i<bytes.length;i+=8192)str+=String.fromCharCode(...bytes.subarray(i,i+8192));return safeLogo(btoa(str),depth+1);
  }
- if(typeof raw==='object'){for(const k of ['logo','Logo','image','Image','imageData','ImageData','imageBase64','ImageBase64','base64','Base64','data','Data','bytes','Bytes','content','Content','item','Item','value','Value','body','Body','dataUrl','DataUrl','buffer','Buffer','file','File','result','Result']){const result=safeLogo(raw[k],depth+1);if(result)return result;}return '';}
+ if(typeof raw==='object'){for(const k of ['logo','Logo','image','Image','imageData','ImageData','imageBase64','ImageBase64','base64','Base64','data','Data','bytes','Bytes','content','Content','item','Item','value','Value','body','Body','dataUrl','DataUrl','url','Url','src','Src','buffer','Buffer','file','File','result','Result']){const result=safeLogo(raw[k],depth+1);if(result)return result;}return '';}
  if(typeof raw!=='string')return '';
  const text=raw.trim();
  if((text.startsWith('{')||text.startsWith('[')||text.startsWith('"'))&&text.length<7e6){try{return safeLogo(JSON.parse(text),depth+1);}catch{}}
@@ -303,23 +310,24 @@ function payslipHTML({company,meta,earn,ded,emp,gross,deductions,employerTotal,r
  const rows=referenceRows(current,ytd).map(row=>'<tr>'+renderCells(row.cells)+'</tr>').join('');
  const details=Object.fromEntries(meta),employee=details.Employee||'—';
  const pair=(label,value)=>'<dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd>';
- const left=[['Employee ID',details['Employee ID']],['Social Ins. No',details['Social Insurance Number']],['Start date',details['Start date']],['TIN',details.TIN||details['Company Tax ID']]];
- const right=[['Gross earnings',amount(gross)],['Payment date',details['Payment date']||details['Payment date (recorded)']],['Payroll month',details['Pay period']],['Currency',currency]];
+ const left=[['Employee ID',details['Employee ID']],['Social Ins. No',details['Social Insurance Number']],['Start date',details['Start date']],['Currency',currency]];
+ const right=[['Gross earnings',amount(gross)],['Total cost',amount(cost)],['Payment date',details['Payment date']||details['Payment date (recorded)']],['Payroll month',details['Pay period']]];
+ const companyTin=details.TIN||details['Company Tax ID']||'—';
  const work=(location||businessArea)?'<dl class="ref-work">'+pair('Location',location)+pair('Business area',businessArea)+'</dl>':'';
- return '<div class="payslip classic-slip"><div class="ref-frame"><div class="ref-letterhead"><div class="ref-brand"><strong>'+esc(company||'Company name')+'</strong>'+(safeLogo(companyLogo)?'<img class="ref-logo" src="'+esc(safeLogo(companyLogo))+'" alt="Company logo">':'')+'</div><div>'+esc(companyAddress)+'</div></div><div class="ref-title">PAYSLIP</div><div class="ref-identity"><div class="ref-employee"><strong>'+esc(employee)+'</strong><div>'+esc(employeeAddress)+'</div></div><dl>'+left.map(([k,v])=>pair(k,v)).join('')+'</dl><dl>'+right.map(([k,v])=>pair(k,v)).join('')+'</dl></div>'+work+'<table class="paytable ref-table"><colgroup>'+Array(3).fill('<col class="label"><col class="val"><col class="val">').join('')+'</colgroup><thead><tr>'+['Earnings','Deductions','Contributions'].map(k=>'<th>'+k+'</th><th>Period</th><th>To Date</th>').join('')+'</tr></thead><tbody>'+rows+'<tr class="ref-total-band"><th colspan="9">TOTALS</th></tr><tr class="ref-total-values">'+renderCells(referenceTotals(current,ytd),false)+'</tr></tbody></table></div>'+(ytdNote&&!ytd?'<div class="ytd-note">'+esc(ytdNote)+'</div>':'')+(notes?'<div class="notes"><b>Notes</b> '+esc(notes)+'</div>':'')+(reimbursementNote(current)?'<div class="ytd-note">'+esc(reimbursementNote(current))+'</div>':'')+'<div class="net-pay-box"><span>NET PAY</span><strong>'+esc(net==null?'—':currency==='EUR'?eur(net):amount(net))+'</strong></div><div class="signatures"><div>Employer signature<b>'+esc(company||'Company name')+'</b></div><div>Employee signature<b>'+esc(employee)+'</b></div></div></div>';
+ return '<div class="payslip classic-slip"><div class="ref-frame"><div class="ref-letterhead"><div class="ref-brand"><strong>'+esc(company||'Company name')+'</strong>'+(safeLogo(companyLogo)?'<img class="ref-logo" src="'+esc(safeLogo(companyLogo))+'" alt="Company logo">':'')+'</div><div class="ref-company-address"><div>'+esc(companyAddress)+'</div><div class="ref-tin"><b>TIN:</b> '+esc(companyTin)+'</div></div></div><div class="ref-title">PAYSLIP</div><div class="ref-identity"><div class="ref-employee"><strong>'+esc(employee)+'</strong><div>'+esc(employeeAddress)+'</div></div><dl>'+left.map(([k,v])=>pair(k,v)).join('')+'</dl><dl>'+right.map(([k,v])=>pair(k,v)).join('')+'</dl></div>'+work+'<table class="paytable ref-table"><colgroup>'+Array(3).fill('<col class="label"><col class="val"><col class="val">').join('')+'</colgroup><thead><tr>'+['Earnings','Deductions','Contributions'].map(k=>'<th>'+k+'</th><th>Period</th><th>To Date</th>').join('')+'</tr></thead><tbody>'+rows+'<tr class="ref-total-band"><th colspan="9">TOTALS</th></tr><tr class="ref-total-values">'+renderCells(referenceTotals(current,ytd),false)+'</tr></tbody></table></div>'+(ytdNote&&!ytd?'<div class="ytd-note">'+esc(ytdNote)+'</div>':'')+(notes?'<div class="notes"><b>Notes</b> '+esc(notes)+'</div>':'')+(reimbursementNote(current)?'<div class="ytd-note">'+esc(reimbursementNote(current))+'</div>':'')+'<div class="net-pay-box"><span>NET PAY</span><strong>'+esc(net==null?'—':currency==='EUR'?eur(net):amount(net))+'</strong></div><div class="signatures"><div>Employer signature<b>'+esc(company||'Company name')+'</b></div><div>Employee signature<b>'+esc(employee)+'</b></div></div></div>';
 }
 function fields(items){return items.map(([name,label,value])=>'<label>'+esc(label)+'<input type="number" step="0.01" min="0" '+(name.includes('Rate')?'max="100" ':'')+'name="'+name+'" value="'+value+'" placeholder="Auto"></label>').join('');}
 function data(){const p=Object.fromEntries(new FormData(form));p.td59=form.elements.td59.checked;p.holidayExempt=Number(p.holidayRate)===0;return p;}
 function fill(p){form.reset();for(const [key,value] of Object.entries(p)){const el=form.elements.namedItem(key);if(!el)continue;if(el.type==='checkbox')el.checked=!!value;else el.value=value??'';}selectedYear=form.elements.period.value.slice(0,4);render();}
 function render(){
  let p=data(),r;try{const rates=CYPay.rates(p.period);r=CYPay.calculate(p);for(const [id,value] of [['taxYear','Tax year '+rates.year],['previewYear',rates.year+' · EUR · Payroll calculation'],['ratesTitle',rates.year+' rates & sources']]){const el=$(id);if(el)el.textContent=value;}showRates(rates);}
- catch(e){$('error').innerHTML='<div class="error">'+esc(e.message)+'</div>';$('sheet').innerHTML='';$('warnings').innerHTML='';$('annual').innerHTML='';for(const id of ['grossKpi','netKpi','contribKpi','costKpi'])$(id).textContent='—';$('print').disabled=$('excel').disabled=$('save').disabled=true;return null;}
+ catch(e){$('error').innerHTML='<div class="error">'+esc(e.message)+'</div>';$('sheet').innerHTML='';$('warnings').innerHTML='';$('annual').innerHTML='';for(const id of ['grossKpi','netKpi','contribKpi','costKpi'])$(id).textContent='—';$('print').disabled=$('savePdf').disabled=$('excel').disabled=$('save').disabled=true;return null;}
  $('error').innerHTML='';$('warnings').innerHTML=r.warnings.map(x=>'<div class="alert">'+esc(x)+'</div>').join('');
  $('grossKpi').textContent=eur(r.gross);$('netKpi').textContent=eur(r.net);$('contribKpi').textContent=eur(r.employerTotal);$('costKpi').textContent=eur(r.cost);
  selectedYear=p.period.slice(0,4);const meta=[['Employee',(p.firstName+' '+p.surname).trim()],['Pay period',periodName(p.period)],['Social Insurance Number',p.siNo],['Payment date',dateName(p.payDate)],['Employee ID',p.employeeId],['Start date',dateName(p.startDate)],['TIN',p.companyTaxId],['Currency','EUR']];
  const annualYtd=getDraftYtd(p,r);$('sheet').innerHTML=payslipHTML({company:p.company,meta,...getLines(p,r),...r,notes:p.notes,companyAddress:p.companyAddress,companyLogo:getCompanyLogo(p.company),employeeAddress:p.employeeAddress,location:p.location,businessArea:p.businessArea,currency:'EUR',ytd:annualYtd.ytd,ytdNote:annualYtd.note});
  $('annual').innerHTML=[['Projected annual gross',r.projectedGross],['Deductible contributions (20% limit)',r.annualDeduction],['Chargeable income',r.taxable],['Estimated annual tax',r.annualTax],['This payslip SI base',r.siBase],['This payslip GESY base',r.ghsBase]].map(([k,v])=>'<div class="annualrow"><span>'+esc(k)+'</span><b>'+eur(v)+'</b></div>').join('');
- const invalid=r.net<0;$('print').disabled=$('excel').disabled=$('save').disabled=invalid;return {p,r,annualYtd};
+ const invalid=r.net<0;$('print').disabled=$('savePdf').disabled=$('excel').disabled=$('save').disabled=invalid;return {p,r,annualYtd};
 }
 const KEY='cypay-v1-drafts';let records=[];try{if(window.parent===window){const q=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(q))records=q;}}catch{}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(records));return true;}catch{alert('Local storage is unavailable or full. Export a JSON backup instead.');return false;}}
@@ -332,6 +340,7 @@ let selectedYear=form.elements.period.value.slice(0,4);
 form.elements.period.addEventListener('input',()=>{const period=form.elements.period.value;if(!period)return;const y=period.slice(0,4);if(y!==selectedYear){for(const k of ['siYtd','ghsYtd','beforeCap','insuranceAnnual','afterCap'])form.elements[k].value='0';for(const k of ['siOverride','annualGross','annualSiBase','payeOverride'])form.elements[k].value='';form.elements.td59.checked=false;selectedYear=y;}form.elements.payDate.value=lastWeekday(period);});form.addEventListener('input',render);form.addEventListener('submit',e=>e.preventDefault());
 $('new').onclick=()=>{form.reset();render();};
 $('print').onclick=()=>{if(valid())window.print();};
+$('savePdf').onclick=async()=>{const a=valid();if(!a)return;await downloadPayslipPDF($('sheet'),('CYPay-'+a.p.firstName+'-'+a.p.surname+'-'+a.p.period),$('savePdf'));};
 $('excel').onclick=()=>{const a=valid();if(!a)return;let name=('CYPay-'+a.p.firstName+'-'+a.p.surname+'-'+a.p.period).replace(/[^\p{L}\p{N}_-]/gu,'-');saveBlob(name+'.xlsx',exportPayslip({...a.p,companyLogo:getCompanyLogo(a.p.company)},a.r,a.annualYtd.ytd,null,'EUR',a.annualYtd.note));};
 $('save').onclick=()=>{const a=valid();if(!a)return;if(!confirm('Save this sensitive payroll record unencrypted in this browser?'))return;const key=[a.p.company,a.p.siNo||a.p.employeeId||a.p.firstName+' '+a.p.surname,a.p.period].join('|');records=records.filter(x=>x.key!==key);records.unshift({key,p:a.p});persist();recordList();};
 $('records').onclick=e=>{if(e.target.dataset.load!==undefined)fill(records[Number(e.target.dataset.load)].p);if(e.target.dataset.delete!==undefined&&confirm('Delete this saved record?')){records.splice(Number(e.target.dataset.delete),1);persist();recordList();}};
@@ -477,6 +486,89 @@ const CYStat=(()=>{
  return {collect,defaults,paye,sis,custom,aliases,checkRows,cents,xml,checkTin};
 })();
 if(typeof module!=='undefined')module.exports=CYStat;
+
+</script><script>
+"use strict";
+// Local one-page PDF. Capture the same styled payslip at a fixed A4-width,
+// using browser text metrics (including Greek) and rasterise at 3x resolution.
+// Print remains available separately for selectable vector text.
+function payslipImagePDF(jpeg,width,height){
+ const enc=new TextEncoder(), chunks=[],offsets=[0];let size=0;
+ const add=v=>{const b=typeof v==='string'?enc.encode(v):v;chunks.push(b);size+=b.length;};
+ const object=(n,parts)=>{offsets[n]=size;add(n+' 0 obj\n');for(const p of parts)add(p);add('\nendobj\n');};
+ if(!width||!height||!jpeg.length)throw Error('Empty PDF image.');
+ const pageW=595.28,pageH=841.89,margin=22.68,scale=Math.min((pageW-2*margin)/width,(pageH-2*margin)/height);
+ const w=width*scale,h=height*scale,x=(pageW-w)/2,y=pageH-margin-h;
+ const stream='q\n'+w.toFixed(5)+' 0 0 '+h.toFixed(5)+' '+x.toFixed(5)+' '+y.toFixed(5)+' cm\n/Im0 Do\nQ\n';
+ add('%PDF-1.4\n%\n');
+ object(1,['<< /Type /Catalog /Pages 2 0 R >>']);
+ object(2,['<< /Type /Pages /Kids [3 0 R] /Count 1 >>']);
+ object(3,['<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>']);
+ object(4,['<< /Type /XObject /Subtype /Image /Width '+width+' /Height '+height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.length+' >>\nstream\n',jpeg,'\nendstream']);
+ object(5,['<< /Length '+enc.encode(stream).length+' >>\nstream\n'+stream+'endstream']);
+ const xref=size;add('xref\n0 6\n0000000000 65535 f \n');
+ for(let i=1;i<=5;i++)add(String(offsets[i]).padStart(10,'0')+' 00000 n \n');
+ add('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
+ return new Blob(chunks,{type:'application/pdf'});
+}
+async function capturePayslip(root){
+ const source=root?.querySelector('.classic-slip');if(!source)throw Error('Open a payslip first.');
+ const host=document.createElement('div');host.style.cssText='position:fixed;left:-12000px;top:0;width:730px;background:white;pointer-events:none;z-index:-1;';
+ const copy=source.cloneNode(true);copy.style.cssText='width:730px!important;min-width:0!important;max-width:none!important;margin:0!important;box-shadow:none!important;border:0!important;';host.append(copy);document.body.append(host);
+ try{
+  if(document.fonts?.ready)await document.fonts.ready;
+  await Promise.all([...copy.querySelectorAll('img')].map(im=>im.decode().catch(()=>{throw Error('Company logo could not be decoded. Reload logo first.');})));
+  const base=copy.getBoundingClientRect(),width=Math.ceil(base.width),height=Math.ceil(base.height);
+  if(!width||!height||height>4000)throw Error('Payslip is too large for a one-page PDF. Use Print instead.');
+  const canvas=document.createElement('canvas'),density=3;canvas.width=width*density;canvas.height=height*density;
+  const ctx=canvas.getContext('2d',{alpha:false});ctx.scale(density,density);ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height);
+  const position=r=>({x:r.left-base.left,y:r.top-base.top,w:r.width,h:r.height});
+  const visible=s=>s.display!=='none'&&s.visibility!=='hidden'&&s.opacity!=='0';
+  const fill=(color,x,y,w,h)=>{if(w>0&&h>0&&color&&color!=='transparent'&&color!=='rgba(0, 0, 0, 0)'){ctx.fillStyle=color;ctx.fillRect(x,y,w,h);}};
+  function drawText(node,style){
+   const text=node.textContent;if(!text.trim())return;
+   const range=document.createRange(),lines=[];let line=null;
+   // One range per Unicode code point; grouping by line preserves wrapping
+   // and the layout's existing alignment.
+   let start=0;
+   for(const char of text){
+    const end=start+char.length;range.setStart(node,start);range.setEnd(node,end);const r=range.getBoundingClientRect();
+    if(r.width>0&&r.height>0){
+     if(!line||Math.abs(r.top-line.top)>.8){line={text:char,left:r.left,top:r.top,right:r.right,height:r.height};lines.push(line);}
+     else{line.text+=char;line.left=Math.min(line.left,r.left);line.right=Math.max(line.right,r.right);}
+    }
+    start=end;
+   }
+   ctx.font=[style.fontStyle,style.fontWeight,style.fontSize,style.fontFamily].join(' ');
+   ctx.fillStyle=style.color;ctx.textBaseline='alphabetic';ctx.textAlign='left';
+   for(const l of lines){const t=l.text;if(!t.trim())continue;const mt=ctx.measureText(t);
+    const ascent=mt.fontBoundingBoxAscent||Number.parseFloat(style.fontSize)*.8,descent=mt.fontBoundingBoxDescent||Number.parseFloat(style.fontSize)*.2;
+    const baseline=l.top-base.top+(l.height-ascent-descent)/2+ascent;
+    const max=l.right-l.left;if(max>0)ctx.fillText(t,l.left-base.left,baseline,Math.max(max,1));
+   }
+  }
+  function drawElement(el){
+   const s=getComputedStyle(el);if(!visible(s))return;const {x,y,w,h}=position(el.getBoundingClientRect());if(!w||!h)return;
+   fill(s.backgroundColor,x,y,w,h);
+   for(const side of ['Top','Right','Bottom','Left']){
+    const b=Number.parseFloat(s['border'+side+'Width']);if(!b||s['border'+side+'Style']==='none')continue;
+    const c=s['border'+side+'Color'];if(side==='Top')fill(c,x,y,w,b);if(side==='Bottom')fill(c,x,y+h-b,w,b);if(side==='Left')fill(c,x,y,b,h);if(side==='Right')fill(c,x+w-b,y,b,h);
+   }
+   if(el.tagName==='IMG'){if(el.complete&&el.naturalWidth)ctx.drawImage(el,x,y,w,h);return;}
+   for(const node of el.childNodes){if(node.nodeType===Node.ELEMENT_NODE)drawElement(node);else if(node.nodeType===Node.TEXT_NODE)drawText(node,s);}
+  }
+  drawElement(copy);
+  const jpeg=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Could not render PDF.')),'image/jpeg',.98));
+  return payslipImagePDF(new Uint8Array(await jpeg.arrayBuffer()),canvas.width,canvas.height);
+ }finally{host.remove();}
+}
+async function downloadPayslipPDF(root,filename,button){
+ if(button)button.disabled=true;
+ try{const blob=await capturePayslip(root);saveBlob(filename.replace(/[^\p{L}\p{N}_-]/gu,'-')+'.pdf',blob);}
+ catch(e){alert('PDF export: '+e.message+' You can also use Print → Save as PDF.');}
+ finally{if(button)button.disabled=false;}
+}
+if(typeof module!=='undefined')module.exports={payslipImagePDF};
 
 </script><script>
 "use strict";
@@ -699,26 +791,41 @@ if(typeof window!=='undefined'){
   const read=async(path)=>{try{return {body:await request(path,'GET',{},undefined,5000),error:null};}catch(e){return {body:null,error:e.message};}};
   const [detailResult,logoResult,defs]=await Promise.all([read('/api4/business-details'),read('/api4/business-logo'),batch('/api4/text-custom-field-batch',5000).catch(()=>[])]);
   const details=detailResult.body,logoRaw=logoResult.body,profile=CYManager.parseBusinessProfile(details,defs,b);
-  let logo=await logoToPNG(logoRaw)||await logoToPNG(CYManager.access(profile.raw,'logo'))||await logoToPNG(CYManager.access(profile.raw,'image'));
-  if(!logo){const images=CYManager.access(CYManager.access(profile.raw,'customFields2'),'images')||{};
-   if(Object.keys(images).length){const imageDefs=await batch('/api4/image-custom-field-batch',5000).catch(()=>[]);
-    const fields=imageDefs.filter(x=>/^(business logo|company logo|logo)$/i.test(String(CYManager.access(x.item,'name')||CYManager.access(x.item,'label')||'').trim())).map(x=>String(x.key).replace(/[{}-]/g,'').toLowerCase());
-    const candidates=Object.entries(images).filter(([k])=>fields.includes(k.replace(/[{}-]/g,'').toLowerCase()));
-    if(candidates.length===1)logo=await logoToPNG(candidates[0][1]);
-   }
-  }
-  profileDiagnostic={businessDetails:{response:apiShape(details),error:detailResult.error},businessLogo:{response:apiShape(logoRaw),error:logoResult.error},tinFound:!!profile.tin,logoFound:!!logo};
-  return {business:b,name:profile.name,address:profile.address,tin:profile.tin,logo,loaded:!!details};
+  let source='',logo='';
+  async function tryLogo(value,label){if(!logo){logo=await logoToPNG(value);if(logo)source=label;}}
+  await tryLogo(logoRaw,'Business Logo API');
+  await tryLogo(CYManager.access(profile.raw,'logo'),'Business Details: logo');
+  await tryLogo(CYManager.access(profile.raw,'image'),'Business Details: image');
+  await tryLogo(CYManager.access(CYManager.access(details,'business'),'logo'),'Business Details: business.logo');
+  const keyOf=k=>String(k||'').replace(/[{}-]/g,'').toLowerCase();
+  const fieldLabel=x=>String(CYManager.access(x.item,'name')||CYManager.access(x.item,'label')||'').trim();
+  const n=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const logoLabels=new Set(['businesslogo','companylogo','logo','logobase64','businesslogobase64','companylogobase64']);
+  const strings={...(CYManager.access(profile.raw,'customFields')||{}),...(CYManager.access(CYManager.access(profile.raw,'customFields2'),'strings')||{})};
+  const textCandidates=Object.entries(strings).filter(([k,v])=>logoLabels.has(n(k))||defs.some(d=>keyOf(d.key)===keyOf(k)&&logoLabels.has(n(fieldLabel(d)))));
+  if(textCandidates.length===1)await tryLogo(textCandidates[0][1],'Company Logo Base64 custom field');
+  const images=CYManager.access(CYManager.access(profile.raw,'customFields2'),'images')||{};
+  const imageDefs=Object.keys(images).length?await batch('/api4/image-custom-field-batch',5000).catch(()=>[]):[];
+  const imageCandidates=Object.entries(images).map(([k,v])=>({label:fieldLabel(imageDefs.find(d=>keyOf(d.key)===keyOf(k))||{item:{}})||'Unnamed image field',key:k,value:v}));
+  const named=imageCandidates.filter(x=>logoLabels.has(n(x.label)));
+  if(named.length===1)await tryLogo(named[0].value,'Image custom field: '+named[0].label);
+  // A GUID/URL alone is not image bytes. Do not fetch arbitrary URLs.
+  profileDiagnostic={businessDetails:{response:apiShape(details),error:detailResult.error},businessLogo:{response:apiShape(logoRaw),error:logoResult.error},textLogoFields:textCandidates.length,imageFields:imageCandidates.map(x=>({label:x.label,key:x.key,value:apiShape(x.value)})),tinFound:!!profile.tin,logoFound:!!logo,logoSource:source||null};
+  return {business:b,name:profile.name,address:profile.address,tin:profile.tin,logo,logoSource:source,loaded:!!details};
  }
  function logoForProfile(profile){return profile&&localLogo?.business===profile.business?localLogo.logo:profile?.logo||'';}
- $('manualCompanyLogo').onchange=async e=>{
-  const file=e.target.files[0];e.target.value='';if(!file)return;
-  if(!companyProfile||!items){$('logoStatus').textContent='Connect to the active business first.';return;}
-  const b=business;if(file.size>5e6){$('logoStatus').textContent='Logo must be under 5 MB.';return;}
-  const png=await logoToPNG(file);if(b!==business||await context().catch(()=>null)!==b)return;
-  if(!png){$('logoStatus').textContent='Could not read the logo. Use PNG or JPEG.';return;}
-  localLogo={business:b,logo:png};$('logoStatus').textContent='Local logo loaded for this session.';render();
- };
+ async function installSessionLogo(raw,profile,statusId){
+  const el=$(statusId);if(!profile){el.textContent='Connect to the active business first.';return false;}
+  const b=profile.business;if(raw instanceof Blob&&raw.size>5e6){el.textContent='Logo must be under 5 MB.';return false;}
+  el.textContent='Reading logo…';const png=await logoToPNG(raw);
+  if(await context().catch(()=>null)!==b){el.textContent='Company changed. Reload first.';return false;}
+  if(!png){el.textContent='Could not read the logo. Use a PNG/JPEG file or an image Base64 data URL.';return false;}
+  localLogo={business:b,logo:png};el.textContent='Company logo loaded for this session.';return true;
+ }
+ $('manualCompanyLogo').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(file&&await installSessionLogo(file,companyProfile,'logoStatus'))render();};
+ $('applyInvoiceLogo').onclick=async()=>{const el=$('invoiceLogoData'),raw=el.value.trim();if(await installSessionLogo(raw,companyProfile,'logoStatus')){el.value='';render();}};
+ let openHistoryKey=null;
+ $('historyLogoFile').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(file&&await installSessionLogo(file,historyProfile,'historyLogoStatus')&&openHistoryKey)await viewNative(openHistoryKey);};
  $('copyCompanyDiagnostics').onclick=async()=>{if(!profileDiagnostic){$('logoStatus').textContent='Connect to Manager first.';return;}try{await navigator.clipboard.writeText(JSON.stringify(profileDiagnostic,null,2));$('logoStatus').textContent='Company API diagnostics copied.';}catch{$('companyDiagnostics').value=JSON.stringify(profileDiagnostic,null,2);$('companyDiagnostics').hidden=false;}};
  function applyCompanyProfile(){
   const profile=companyProfile;
@@ -764,7 +871,7 @@ if(typeof window!=='undefined'){
    render();invalidate();if(e){refreshYtd();mapping();if(info.warnings.length)postStatus(info.warnings.join(' '),true);}
  }
  $('managerConnect').onclick=async()=>{if(busy)return;busy=true;invalidate();items=null;companyProfile=null;clearYtd('Connecting to Manager');detectedCurrency=null;render();postStatus('');$('managerSetup').hidden=true;$('managerPosting').hidden=true;$('managerConnect').disabled=true;status('Connecting to active business…');
-  try{const b=await context();const groups=['employees','earnings','deductions','contributions','expenses','liabilities'];const [results,profile]=await Promise.all([Promise.all(groups.map(k=>batch(CYManager.paths[k]))),loadBusinessProfile(b)]);if(await context()!==b)throw Error('Active business changed.');if(business!==b){localLogo=null;form.elements.companyAddress.value='';form.elements.companyTaxId.value='';form.elements.employeeAddress.value='';form.elements.location.value='';form.elements.businessArea.value='';}business=b;companyProfile=profile;items=Object.fromEntries(groups.map((k,i)=>[k,results[i]]));items.employeeFieldKeys=await loadEmployeeFieldKeys(items.employees);detectedCurrency=await currencyCode();if(await context()!==b)throw Error('Active business changed.');$('managerCurrency').value=detectedCurrency?(detectedCurrency==='EUR'?'EUR':'OTHER'):'';$('managerCurrency').disabled=!!detectedCurrency;selection=Object.fromEntries(CYManager.fields.map(f=>[f.id,CYManager.findDefault(f,items[f.group])]));applyCompanyProfile();$('logoStatus').textContent=logoForProfile(companyProfile)?'Company logo loaded.':'No logo returned by Manager. Upload a local logo or copy API diagnostics.';
+  try{const b=await context();const groups=['employees','earnings','deductions','contributions','expenses','liabilities'];const [results,profile]=await Promise.all([Promise.all(groups.map(k=>batch(CYManager.paths[k]))),loadBusinessProfile(b)]);if(await context()!==b)throw Error('Active business changed.');if(business!==b){if(localLogo?.business!==b)localLogo=null;form.elements.companyAddress.value='';form.elements.companyTaxId.value='';form.elements.employeeAddress.value='';form.elements.location.value='';form.elements.businessArea.value='';}business=b;companyProfile=profile;items=Object.fromEntries(groups.map((k,i)=>[k,results[i]]));items.employeeFieldKeys=await loadEmployeeFieldKeys(items.employees);detectedCurrency=await currencyCode();if(await context()!==b)throw Error('Active business changed.');$('managerCurrency').value=detectedCurrency?(detectedCurrency==='EUR'?'EUR':'OTHER'):'';$('managerCurrency').disabled=!!detectedCurrency;selection=Object.fromEntries(CYManager.fields.map(f=>[f.id,CYManager.findDefault(f,items[f.group])]));applyCompanyProfile();$('logoStatus').textContent=logoForProfile(companyProfile)?'Company logo loaded'+(companyProfile.logoSource?' · '+companyProfile.logoSource:'')+'.':'No logo returned as image data. Load the logo from an invoice, or copy logo diagnostics.';
    $('managerEmployee').innerHTML='<option value="">Select employee</option>'+CYManager.active(items.employees).filter(x=>!CYManager.access(x.item,'currency')).map(x=>'<option value="'+esc(x.key)+'">'+esc(CYManager.access(x.item,'name'))+'</option>').join('');
    $('managerSetup').hidden=false;$('managerPosting').hidden=false;status('Connected: '+(companyProfile?.name||b)+' · '+items.employees.length+' employees'+(detectedCurrency?' · '+detectedCurrency:'')+(!companyProfile?.loaded?' · Business Details unavailable; enter manually.':''));render();mapping();
   }catch(e){status(e.message,true);}finally{busy=false;$('managerConnect').disabled=false;invalidate();}
@@ -821,7 +928,7 @@ if(typeof window!=='undefined'){
  }
  function backHistory(){ $('historyDetail').hidden=true;$('historyFilters').hidden=false;$('historySheet').textContent='';document.body.classList.remove('print-history');}
  async function viewNative(key){
-   const row=history.find(r=>r.key===key);if(!row)return;
+   const row=history.find(r=>r.key===key);if(!row)return;openHistoryKey=key;
    try{if(await context()!==historyBusiness){history=[];historyBusiness=null;$('historyFilters').hidden=true;throw Error('Company changed. Reload history.');}}
    catch(e){historyStatus(e.message,true);return;}
    const periodMatch=row.reference.match(/^CYPAY-(\d{4}-(?:0[1-9]|1[0-2]))(?:-|$)/i);
@@ -831,6 +938,8 @@ if(typeof window!=='undefined'){
    const meta=[['Employee',row.name],['Pay period',periodName(period)],['Social Insurance Number',row.siNo],['Payment date (recorded)',dateName(row.date)],['Employee ID',row.employeeId],['Start date',dateName(row.startDate)],['TIN',historyProfile?.tin||''],['Currency',currency]];
    $('historySheet').innerHTML=payslipHTML({company:historyProfile?.name||historyBusiness,companyAddress:historyProfile?.address||'',companyLogo:logoForProfile(historyProfile),meta,...CYManager.historyLayout(row),currency,employeeAddress:row.employeeAddress,ytd:annualYtd.ytd,ytdNote:annualYtd.note})+row.warnings.map(x=>'<p class="alert">'+esc(x)+'</p>').join('');
    $('historyFilters').hidden=true;$('historyDetail').hidden=false;
+   $('historyLogoStatus').textContent=logoForProfile(historyProfile)?'Company logo loaded'+(historyProfile?.logoSource?' · '+historyProfile.logoSource:'')+'.':'Logo unavailable from Manager. Use Load invoice logo to add it for this session.';
+   $('historySavePdf').onclick=async()=>{if(await context().catch(()=>null)!==historyBusiness){historyStatus('Company changed. Reload history.',true);return;}await downloadPayslipPDF($('historySheet'),'CYPay-'+row.name+'-'+period,$('historySavePdf'));};
    $('historyExcel').onclick=()=>{const parts=CYManager.splitEmployeeName(row.name),p={...parts,company:historyProfile?.name||historyBusiness,companyTaxId:historyProfile?.tin||'',companyAddress:historyProfile?.address||'',companyLogo:logoForProfile(historyProfile),period,payDate:row.date,employeeId:row.employeeId,siNo:row.siNo,startDate:row.startDate,employeeAddress:row.employeeAddress};const layout=CYManager.historyLayout(row);saveBlob(('CYPay-'+row.name+'-'+period).replace(/[^\p{L}\p{N}_-]/gu,'-')+'.xlsx',exportPayslip(p,layout,annualYtd.ytd,layout,currency,annualYtd.note));};
  }
  // Electronic submissions: read fresh native records in the active company, no posting.
