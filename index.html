@@ -48,16 +48,18 @@
 .ref-brand{display:flex;flex-direction:column;align-items:flex-start;gap:7px}.ref-logo{display:block;max-width:145px;max-height:68px;object-fit:contain}.classic-slip .ref-table col.label{width:15%}.classic-slip .ref-table col.val{width:9.166666%}.classic-slip .ref-table th,.classic-slip .ref-table td{font-size:10px}.classic-slip .ref-table td.amount{font-size:10px}.classic-slip .ref-table .ref-total-values td:nth-last-child(-n+3){background:#fff}.classic-slip .ref-table .ref-balance-values td{border-block:1px solid #111;padding:6px 2px}.classic-slip .ref-balance-values td:nth-child(4),.classic-slip .ref-balance-values td:nth-child(5),.classic-slip .ref-balance-values td:nth-child(6){background:#c6c6c6;font-weight:700;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 @media print{.classic-slip .ref-table th,.classic-slip .ref-table td,.classic-slip .ref-table td.amount{font-size:9.5px}.ref-logo{max-height:63px}}
 
+.classic-slip .net-pay-box{margin-top:11px;background:#000;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:11px 12px;font-size:13px;font-weight:700;print-color-adjust:exact;-webkit-print-color-adjust:exact}.classic-slip .net-pay-box strong{font-size:23px;line-height:1.15;font-variant-numeric:tabular-nums}.classic-slip .signatures{margin-top:27px}@media print{.classic-slip .net-pay-box{print-color-adjust:exact;-webkit-print-color-adjust:exact}.classic-slip .net-pay-box strong{font-size:19px}}
+
 </style></head><body>
-<header class="top"><div class="brand"><div class="mark">CY</div><div><strong>CYPay<span>.</span></strong><small>CYPRUS PAYROLL · v2.4</small></div></div><div class="topright"><span id="taxYear">Tax year 2026</span><button id="backup" class="secondary">Export records</button><label class="file secondary">Import<input id="restore" type="file" accept=".json,application/json"></label></div></header>
+<header class="top"><div class="brand"><div class="mark">CY</div><div><strong>CYPay<span>.</span></strong><small>CYPRUS PAYROLL · v2.5</small></div></div><div class="topright"><span id="taxYear">Tax year 2026</span><button id="backup" class="secondary">Export records</button><label class="file secondary">Import<input id="restore" type="file" accept=".json,application/json"></label></div></header>
 <main><div class="intro"><div><h1>Payroll workspace</h1><p>Calculate salary, statutory contributions and generate payslips.</p></div><div class="actions"><button id="historyTab" class="secondary" type="button">Existing payslips</button><button id="new" type="button">+ New payslip</button></div></div>
 <section id="historyPanel" hidden><div class="previewhead"><div><h2>Existing Manager payslips</h2><p id="historyStatus">Load posted payslips from this business. No changes will be made.</p></div><button id="historyLoad" type="button">Load / refresh</button></div><div id="historyFilters" hidden><div class="fields"><label>Employee<select id="historyEmployee"><option value="">All employees</option></select></label><label>Year<select id="historyYear"><option value="">All years</option></select></label><label>Month<select id="historyMonth"><option value="">All months</option></select></label><label>Reference / search<input id="historySearch" type="search" placeholder="Search reference, description or employee"></label></div><div id="historyTotals" class="history-totals"></div><div id="historyList" class="history-scroll"></div><div class="actions" id="historyPages"></div></div><div id="historyDetail" hidden><div class="previewhead"><h2>Posted payslip detail</h2><div class="actions"><button class="secondary" id="historyBack" type="button">Back to list</button><button id="historyExcel" type="button" class="secondary">Excel ↓</button><button id="historyPrint" type="button">Print / PDF</button></div></div><div id="historySheet"></div></div></section><div id="createPanel"><section id="managerPanel" class="manager-panel"><div class="previewhead"><div><h2>Manager.io connection</h2><p id="managerStatus">Open CYPay from the active business to load employees and payslip items.</p></div><button id="managerConnect" type="button">Load business</button></div><div id="managerSetup" hidden><div class="fields"><label>Active employee<select id="managerEmployee"><option value="">Select employee</option></select></label><label>Base currency<select id="managerCurrency"><option value="">Detect from Manager</option><option value="EUR">EUR</option><option value="OTHER">Other currency (unsupported)</option></select></label></div><details class="panel"><summary>Payslip item mapping</summary><div id="managerMapping"></div></details></div></section><div class="metrics"><article><small>GROSS EARNINGS</small><strong id="grossKpi">—</strong></article><article class="highlight"><small>NET PAY</small><strong id="netKpi">—</strong></article><article><small>EMPLOYER CONTRIBUTIONS</small><strong id="contribKpi">—</strong></article><article><small>TOTAL EMPLOYER COST</small><strong id="costKpi">—</strong></article></div>
 <div class="workspace"><form id="form" autocomplete="off">
 <section><h2>Company & employee</h2><div class="fields">
-<label>Company name<input name="company" required placeholder="Company Ltd"></label><label>Company Tax ID<input name="companyTaxId"></label>
+<label>Company name<input name="company" required placeholder="Company Ltd"></label><label>TIN<input name="companyTaxId"></label>
 <label>First name<input name="firstName" required></label><label>Surname<input name="surname" required></label><label>Social Insurance Number<input name="siNo"></label><label>Employee ID<input name="employeeId"></label>
 <label>Employment start date<input type="date" name="startDate"></label><label>Pay period<input type="month" name="period" required min="2026-01" max="2027-12" value="2026-12"></label><label>Payment date<input type="date" name="payDate" value="2026-12-31" required></label><label>Salary payments / year<select name="payments"><option>12</option><option>13</option><option>14</option></select></label>
-</div><details class="panel" style="margin-top:12px;padding:10px"><summary>Payslip address & work details</summary><div class="fields"><label>Company address<textarea name="companyAddress" rows="2" maxlength="240"></textarea></label><label>Employee address<textarea name="employeeAddress" rows="2" maxlength="240"></textarea></label><label>Location<input name="location" maxlength="90"></label><label>Business area<input name="businessArea" maxlength="120"></label></div></details></section>
+</div><details class="panel" style="margin-top:12px;padding:10px"><summary>Payslip address & work details</summary><div class="fields"><label>Company logo (fallback)<input type="file" id="manualCompanyLogo" accept="image/png,image/jpeg,image/gif,image/webp"></label><label>Company API<button type="button" class="secondary" id="copyCompanyDiagnostics">Copy diagnostics</button></label><p id="logoStatus" class="hint" style="grid-column:1/-1"></p><textarea id="companyDiagnostics" readonly hidden style="grid-column:1/-1" rows="5"></textarea><label>Company address<textarea name="companyAddress" rows="2" maxlength="240"></textarea></label><label>Employee address<textarea name="employeeAddress" rows="2" maxlength="240"></textarea></label><label>Location<input name="location" maxlength="90"></label><label>Business area<input name="businessArea" maxlength="120"></label></div></details></section>
 <section><h2>Earnings & deductions</h2><div class="fields" id="amounts"></div></section>
 <details class="panel"><summary>Tax and contribution settings</summary><div class="fields" id="advanced"></div><label class="check"><input type="checkbox" name="td59"> Signed TD59A and verified additional allowances</label><p class="hint">Enter only documented eligible allowances. Provide year-to-date contribution bases, not amounts withheld. Set verified SI and PAYE overrides for exceptional pay or complex employment.</p></details>
 <details class="panel"><summary>Notes</summary><label>Notes<textarea name="notes" rows="3"></textarea></label><div class="storage"><button type="button" class="secondary" id="save">Save payslip locally</button><button type="button" class="secondary" id="clear">Delete all local records</button></div><p class="hint">Payroll data is sensitive. Saving is optional and stores unencrypted records on this browser only. Use a private device.</p><div id="records"></div></details>
@@ -171,7 +173,7 @@ function exportPayslip(p,r,ytd=null,layout=null,currency='EUR',ytdNote=''){
  ['Employee ID',p.employeeId,'Gross earnings',current.gross==null?'—':fmt(current.gross)],
  ['Social Ins. No',p.siNo,'Payment date',dateName(p.payDate)],
  ['Start date',dateName(p.startDate),'Payroll month',periodName(p.period)],
- ['Company Tax ID',p.companyTaxId,'Currency',currency]
+ ['TIN',p.companyTaxId,'Currency',currency]
  ];
  for(let j=0;j<detailRows.length;j++){const i=3+j,[l,v,l2,v2]=detailRows[j];rows.push(row(i,[...merge(i,0,2,j===0?fullName:j===1?(p.employeeAddress||''):'',j===0?2:0),...merge(i,3,3,l,2),...merge(i,4,4,blank(v),0),...merge(i,5,6,l2,2),...merge(i,7,8,blank(v2),0)],j===1?32:19));}
  let i=7;
@@ -183,16 +185,17 @@ function exportPayslip(p,r,ytd=null,layout=null,currency='EUR',ytdNote=''){
  }
  rows.push(row(i,[...merge(i,0,8,'T  O  T  A  L  S',6)],19));i++;
  const totals=referenceTotals(current,ytd),totalCells=[];totals.forEach(([label,period,toDate],j)=>{const k=j*3;totalCells.push(str(letters[k]+i,label,12),valueCell(letters[k+1]+i,period,j===3?4:17),valueCell(letters[k+2]+i,toDate,j===3?4:17));});rows.push(row(i++,totalCells,25));
- const balanceCells=[];referenceBalance(current,ytd).forEach(([label,period,toDate],j)=>{const k=j*3;balanceCells.push(str(letters[k]+i,label,12),valueCell(letters[k+1]+i,period,j===1?4:17),valueCell(letters[k+2]+i,toDate,j===1?4:17));});rows.push(row(i++,balanceCells,25));
  if(ytdNote&&!ytd){rows.push(row(i,merge(i,0,8,ytdNote,11),27));i++;}
  if(p.notes){const h=Math.min(180,Math.max(30,14*Math.ceil(String(p.notes).length/95)+12));rows.push(row(i,merge(i,0,8,'Notes: '+p.notes,0),h));i++;}
+ if(reimbursementNote(current)){rows.push(row(i,merge(i,0,8,reimbursementNote(current),11),20));i++;}
+ rows.push(row(i,[...merge(i,0,5,'NET PAY',10),...merge(i,6,8,current.net==null?'—':current.net,currency==='EUR'&&current.net!=null?13:16,current.net!=null)],34));i++;
  rows.push(row(i++,[],25));
  rows.push(row(i,[...merge(i,0,2,'Employer signature',14),...merge(i,6,8,'Employee signature',14)],18));i++;
  rows.push(row(i,[...merge(i,0,2,p.company||'Company',9),...merge(i,6,8,fullName,9)],26));
  const lastRow=i;
  // Same monochrome hierarchy as the PDF: black bars, grey headings/totals, thin grey grid.
  const font=(size,name='Arial',bold=false,color='FF000000')=>'<font>'+(bold?'<b/>':'')+'<sz val="'+size+'"/><color rgb="'+color+'"/><name val="'+name+'"/></font>';
- const fonts=[font(8.5),font(8.5,'Arial',true),font(8.5,'Arial',true),font(10,'Arial',true),font(11,'Arial',true),font(9,'Arial',true),font(10,'Arial',true),font(11,'Arial',true),font(8,'Arial',false,'FF444444')];
+ const fonts=[font(8.5),font(8.5,'Arial',true),font(8.5,'Arial',true),font(10,'Arial',true),font(11,'Arial',true),font(9,'Arial',true),font(12,'Arial',true,'FFFFFFFF'),font(17,'Arial',true,'FFFFFFFF'),font(8,'Arial',false,'FF444444')];
  const solid=color=>'<fill><patternFill patternType="solid"><fgColor rgb="'+color+'"/><bgColor indexed="64"/></patternFill></fill>';
  const edge=(side,color)=>'<'+side+' style="thin"><color rgb="'+color+'"/></'+side+'>';
  const borders=['<border><left/><right/><top/><bottom/><diagonal/></border>','<border>'+['left','right'].map(side=>edge(side,'FF444444')).join('')+'<diagonal/></border>','<border><left/><right/>'+edge('top','FF555555')+'<bottom/><diagonal/></border>'];
@@ -261,7 +264,7 @@ let getDraftYtd=()=>({ytd:null,note:'YTD unavailable — connect to Manager and 
 // The same three groups and summary totals are rendered on paper and in Excel.
 function referenceRows(current,ytd){return reportRows(current,ytd).filter(r=>r.kind==='line');}
 function referenceTotals(current,ytd){return reportRows(current,ytd).find(r=>r.kind==='total').cells;}
-function referenceBalance(current,ytd){return reportRows(current,ytd).find(r=>r.kind==='balance').cells;}
+function reimbursementNote(current){return current.reimbursements!=null&&current.reimbursements!==0?'Net pay includes non-taxable reimbursements: '+fmt(current.reimbursements):'';}
 let getCompanyLogo=()=> '';
 // Accept only raster data provided by Manager; no external image URLs.
 function safeLogo(raw,depth=0){
@@ -271,9 +274,13 @@ function safeLogo(raw,depth=0){
   const bytes=ArrayBuffer.isView(raw)?new Uint8Array(raw.buffer,raw.byteOffset,raw.byteLength):Uint8Array.from(raw);
   if(bytes.length>5e6)return '';let str='';for(let i=0;i<bytes.length;i+=8192)str+=String.fromCharCode(...bytes.subarray(i,i+8192));return safeLogo(btoa(str),depth+1);
  }
- if(typeof raw==='object'){for(const k of ['logo','Logo','image','Image','base64','Base64','data','Data','bytes','Bytes','content','Content','item','Item','value','Value','body','Body','dataUrl','DataUrl']){const result=safeLogo(raw[k],depth+1);if(result)return result;}return '';}
+ if(typeof raw==='object'){for(const k of ['logo','Logo','image','Image','imageData','ImageData','imageBase64','ImageBase64','base64','Base64','data','Data','bytes','Bytes','content','Content','item','Item','value','Value','body','Body','dataUrl','DataUrl','buffer','Buffer','file','File','result','Result']){const result=safeLogo(raw[k],depth+1);if(result)return result;}return '';}
  if(typeof raw!=='string')return '';
- let base=raw.trim().replace(/^data:image\/(?:png|jpeg|jpg|gif|webp);base64,/i,'').replace(/\s/g,'');
+ const text=raw.trim();
+ if((text.startsWith('{')||text.startsWith('[')||text.startsWith('"'))&&text.length<7e6){try{return safeLogo(JSON.parse(text),depth+1);}catch{}}
+ if(raw.startsWith('\x89PNG')||raw.startsWith('\xff\xd8\xff')||raw.startsWith('GIF87a')||raw.startsWith('GIF89a')){try{return safeLogo(btoa(raw),depth+1);}catch{return '';}}
+ let base=text.replace(/^data:image\/(?:png|jpeg|jpg|gif|webp);base64,/i,'').replace(/\s/g,'').replace(/-/g,'+').replace(/_/g,'/');
+ if(base.length%4===2||base.length%4===3)base+='='.repeat(4-base.length%4);
  if(base.length>7e6||base.length<12||!/^[A-Za-z0-9+/]+={0,2}$/.test(base))return '';
  let head;try{head=atob(base.slice(0,32));}catch{return '';}
  const mime=head.startsWith('\x89PNG\r\n\x1a\n')?'png':head.startsWith('\xff\xd8\xff')?'jpeg':head.startsWith('GIF87a')||head.startsWith('GIF89a')?'gif':head.startsWith('RIFF')&&head.slice(8,12)==='WEBP'?'webp':'';
@@ -288,10 +295,10 @@ function payslipHTML({company,meta,earn,ded,emp,gross,deductions,employerTotal,r
  const rows=referenceRows(current,ytd).map(row=>'<tr>'+renderCells(row.cells)+'</tr>').join('');
  const details=Object.fromEntries(meta),employee=details.Employee||'—';
  const pair=(label,value)=>'<dt>'+esc(label)+'</dt><dd>'+esc(value||'—')+'</dd>';
- const left=[['Employee ID',details['Employee ID']],['Social Ins. No',details['Social Insurance Number']],['Start date',details['Start date']],['Company Tax ID',details['Company Tax ID']]];
+ const left=[['Employee ID',details['Employee ID']],['Social Ins. No',details['Social Insurance Number']],['Start date',details['Start date']],['TIN',details.TIN||details['Company Tax ID']]];
  const right=[['Gross earnings',amount(gross)],['Payment date',details['Payment date']||details['Payment date (recorded)']],['Payroll month',details['Pay period']],['Currency',currency]];
  const work=(location||businessArea)?'<dl class="ref-work">'+pair('Location',location)+pair('Business area',businessArea)+'</dl>':'';
- return '<div class="payslip classic-slip"><div class="ref-frame"><div class="ref-letterhead"><div class="ref-brand"><strong>'+esc(company||'Company name')+'</strong>'+(safeLogo(companyLogo)?'<img class="ref-logo" src="'+esc(safeLogo(companyLogo))+'" alt="Company logo">':'')+'</div><div>'+esc(companyAddress)+'</div></div><div class="ref-title">PAYSLIP</div><div class="ref-identity"><div class="ref-employee"><strong>'+esc(employee)+'</strong><div>'+esc(employeeAddress)+'</div></div><dl>'+left.map(([k,v])=>pair(k,v)).join('')+'</dl><dl>'+right.map(([k,v])=>pair(k,v)).join('')+'</dl></div>'+work+'<table class="paytable ref-table"><colgroup>'+Array(3).fill('<col class="label"><col class="val"><col class="val">').join('')+'</colgroup><thead><tr>'+['Earnings','Deductions','Contributions'].map(k=>'<th>'+k+'</th><th>Period</th><th>To Date</th>').join('')+'</tr></thead><tbody>'+rows+'<tr class="ref-total-band"><th colspan="9">TOTALS</th></tr><tr class="ref-total-values">'+renderCells(referenceTotals(current,ytd),false)+'</tr><tr class="ref-balance-values">'+renderCells(referenceBalance(current,ytd),false)+'</tr></tbody></table></div>'+(ytdNote&&!ytd?'<div class="ytd-note">'+esc(ytdNote)+'</div>':'')+(notes?'<div class="notes"><b>Notes</b> '+esc(notes)+'</div>':'')+'<div class="signatures"><div>Employer signature<b>'+esc(company||'Company name')+'</b></div><div>Employee signature<b>'+esc(employee)+'</b></div></div></div>';
+ return '<div class="payslip classic-slip"><div class="ref-frame"><div class="ref-letterhead"><div class="ref-brand"><strong>'+esc(company||'Company name')+'</strong>'+(safeLogo(companyLogo)?'<img class="ref-logo" src="'+esc(safeLogo(companyLogo))+'" alt="Company logo">':'')+'</div><div>'+esc(companyAddress)+'</div></div><div class="ref-title">PAYSLIP</div><div class="ref-identity"><div class="ref-employee"><strong>'+esc(employee)+'</strong><div>'+esc(employeeAddress)+'</div></div><dl>'+left.map(([k,v])=>pair(k,v)).join('')+'</dl><dl>'+right.map(([k,v])=>pair(k,v)).join('')+'</dl></div>'+work+'<table class="paytable ref-table"><colgroup>'+Array(3).fill('<col class="label"><col class="val"><col class="val">').join('')+'</colgroup><thead><tr>'+['Earnings','Deductions','Contributions'].map(k=>'<th>'+k+'</th><th>Period</th><th>To Date</th>').join('')+'</tr></thead><tbody>'+rows+'<tr class="ref-total-band"><th colspan="9">TOTALS</th></tr><tr class="ref-total-values">'+renderCells(referenceTotals(current,ytd),false)+'</tr></tbody></table></div>'+(ytdNote&&!ytd?'<div class="ytd-note">'+esc(ytdNote)+'</div>':'')+(notes?'<div class="notes"><b>Notes</b> '+esc(notes)+'</div>':'')+(reimbursementNote(current)?'<div class="ytd-note">'+esc(reimbursementNote(current))+'</div>':'')+'<div class="net-pay-box"><span>NET PAY</span><strong>'+esc(net==null?'—':currency==='EUR'?eur(net):amount(net))+'</strong></div><div class="signatures"><div>Employer signature<b>'+esc(company||'Company name')+'</b></div><div>Employee signature<b>'+esc(employee)+'</b></div></div></div>';
 }
 function fields(items){return items.map(([name,label,value])=>'<label>'+esc(label)+'<input type="number" step="0.01" min="0" '+(name.includes('Rate')?'max="100" ':'')+'name="'+name+'" value="'+value+'" placeholder="Auto"></label>').join('');}
 function data(){const p=Object.fromEntries(new FormData(form));p.td59=form.elements.td59.checked;p.holidayExempt=Number(p.holidayRate)===0;return p;}
@@ -301,7 +308,7 @@ function render(){
  catch(e){$('error').innerHTML='<div class="error">'+esc(e.message)+'</div>';$('sheet').innerHTML='';$('warnings').innerHTML='';$('annual').innerHTML='';for(const id of ['grossKpi','netKpi','contribKpi','costKpi'])$(id).textContent='—';$('print').disabled=$('excel').disabled=$('save').disabled=true;return null;}
  $('error').innerHTML='';$('warnings').innerHTML=r.warnings.map(x=>'<div class="alert">'+esc(x)+'</div>').join('');
  $('grossKpi').textContent=eur(r.gross);$('netKpi').textContent=eur(r.net);$('contribKpi').textContent=eur(r.employerTotal);$('costKpi').textContent=eur(r.cost);
- selectedYear=p.period.slice(0,4);const meta=[['Employee',(p.firstName+' '+p.surname).trim()],['Pay period',periodName(p.period)],['Social Insurance Number',p.siNo],['Payment date',dateName(p.payDate)],['Employee ID',p.employeeId],['Start date',dateName(p.startDate)],['Company Tax ID',p.companyTaxId],['Currency','EUR']];
+ selectedYear=p.period.slice(0,4);const meta=[['Employee',(p.firstName+' '+p.surname).trim()],['Pay period',periodName(p.period)],['Social Insurance Number',p.siNo],['Payment date',dateName(p.payDate)],['Employee ID',p.employeeId],['Start date',dateName(p.startDate)],['TIN',p.companyTaxId],['Currency','EUR']];
  const annualYtd=getDraftYtd(p,r);$('sheet').innerHTML=payslipHTML({company:p.company,meta,...getLines(p,r),...r,notes:p.notes,companyAddress:p.companyAddress,companyLogo:getCompanyLogo(p.company),employeeAddress:p.employeeAddress,location:p.location,businessArea:p.businessArea,currency:'EUR',ytd:annualYtd.ytd,ytdNote:annualYtd.note});
  $('annual').innerHTML=[['Projected annual gross',r.projectedGross],['Deductible contributions (20% limit)',r.annualDeduction],['Chargeable income',r.taxable],['Estimated annual tax',r.annualTax],['This payslip SI base',r.siBase],['This payslip GESY base',r.ghsBase]].map(([k,v])=>'<div class="annualrow"><span>'+esc(k)+'</span><b>'+eur(v)+'</b></div>').join('');
  const invalid=r.net<0;$('print').disabled=$('excel').disabled=$('save').disabled=invalid;return {p,r,annualYtd};
@@ -391,7 +398,7 @@ const CYManager=(()=>{
  const normalizedField=v=>String(v??'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/ς/g,'σ').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
  const normKey=v=>String(v??'').replace(/[{}-]/g,'').toLowerCase();
  function employeeFieldKeys(definitions=[]){
-   return Object.fromEntries(Object.entries(employeeFields).map(([field,config])=>[field,[...new Set(definitions.filter(x=>(!x.bucket||x.bucket===config.bucket)&&config.names.some(n=>normalizedField(n)===normalizedField(access(x.item??x,'name')||access(x.item??x,'label')||access(x.item??x,'title')))).map(x=>normKey(x.key||access(x.item??x,'key')||access(x.item??x,'id'))).filter(Boolean))]]));
+   return Object.fromEntries(Object.entries(employeeFields).map(([field,config])=>[field,[...new Set(definitions.filter(x=>(!x.bucket||x.bucket===config.bucket)&&config.names.some(n=>normalizedField(n)===normalizedField(access(x.item??x,'name')||access(x.item??x,'label')||access(x.item??x,'title')||access(x.item??x,'customFieldName')))).map(x=>normKey(x.key||access(x.item??x,'key')||access(x.item??x,'id'))).filter(Boolean))]]));
  }
  function splitEmployeeName(name){const [firstName='',...rest]=String(name??'').trim().split(/\s+/);return {firstName,surname:rest.join(' ')};}
  function employeeDetails(employee,definitions={}){
@@ -491,8 +498,11 @@ const CYManager=(()=>{
   const fieldStrings=access(access(obj,'customFields2'),'strings')||{},classic=access(obj,'customFields')||{};
   const names=['tin','tax id','tax identification number','tax registration number','tax identification code','company tax id','tax number','αριθμοσ φορολογικησ ταυτοποιησησ','αφτ'];
   const isTIN=n=>names.includes(normalizedField(n));
-  const keys=new Set(definitions.filter(x=>isTIN(access(x.item??x,'name')||access(x.item??x,'label')||access(x.item??x,'title'))).map(x=>normKey(x.key||access(x.item??x,'key'))));
+  const knownTIN=normKey('dd4fbcda-11a1-4f2b-a4ee-0204d5c5d4d2');
+  const keys=new Set(definitions.filter(x=>isTIN(access(x.item??x,'name')||access(x.item??x,'label')||access(x.item??x,'title')||access(x.item??x,'customFieldName'))).map(x=>normKey(x.key||access(x.item??x,'key'))));
   const tinValues=[access(obj,'tin'),access(obj,'taxId'),access(obj,'taxIdentificationNumber'),...Object.entries({...classic,...fieldStrings}).filter(([k])=>keys.has(normKey(k))||isTIN(k)).map(([,v])=>typeof v==='object'&&v?access(v,'value')??access(v,'text'):v)].filter(v=>typeof v==='string'||typeof v==='number').map(v=>String(v).trim()).filter(Boolean);
+  const fallbackTIN=Object.entries({...classic,...fieldStrings}).find(([k])=>normKey(k)===knownTIN)?.[1];
+  if(!tinValues.length&&typeof fallbackTIN==='string'&&fallbackTIN.trim())tinValues.push(fallbackTIN.trim());
   const unique=[...new Set(tinValues)];
   return {name:String(access(obj,'name')||fallback),address:String(access(obj,'address')||''),tin:unique.length===1?unique[0]:'',raw:obj};
  }
@@ -524,29 +534,54 @@ if(typeof window!=='undefined'){
  }
  async function currencyCode(){try{const b=await request('/api4/base-currency');const v=b?.item??b?.value??b;const code=CYManager.access(v,'code');return typeof code==='string'&&code.trim()?code.trim().toUpperCase():null;}catch{return null;}}
  async function context(){const p=await bridge('page-request');const b=p?.body?.query?.business;if(typeof b!=='string'||!b.trim())throw Error('Cannot identify active Manager business; posting disabled.');return b;}
+ let localLogo=null,profileDiagnostic=null;
+ async function logoToPNG(raw){
+  if(typeof Blob!=='undefined'&&raw instanceof Blob){try{raw=await raw.arrayBuffer();}catch{return '';}}
+  const logo=safeLogo(raw);
+  if(!logo)return '';
+  return await new Promise(resolve=>{const im=new Image();let done=false;const finish=v=>{if(!done){done=true;clearTimeout(timer);resolve(v);}};const timer=setTimeout(()=>finish(''),3000);im.onload=()=>{try{const scale=Math.min(1,600/im.naturalWidth,300/im.naturalHeight);const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(im.naturalWidth*scale));canvas.height=Math.max(1,Math.round(im.naturalHeight*scale));canvas.getContext('2d').drawImage(im,0,0,canvas.width,canvas.height);finish(canvas.toDataURL('image/png'));}catch{finish('');}};im.onerror=()=>finish('');im.src=logo;});
+ }
+ function apiShape(raw,depth=0){
+  if(raw==null)return raw===null?'null':'undefined';if(depth>2)return typeof raw;
+  if(typeof raw==='string')return {type:'string',length:raw.length,recognizedImage:!!safeLogo(raw)};
+  if(Array.isArray(raw))return {type:'array',length:raw.length};
+  if(raw instanceof ArrayBuffer||ArrayBuffer.isView(raw))return {type:'bytes',length:raw.byteLength};
+  if(typeof Blob!=='undefined'&&raw instanceof Blob)return {type:'Blob',size:raw.size,mime:raw.type};
+  if(typeof raw==='object')return Object.fromEntries(Object.keys(raw).slice(0,30).map(k=>[k,apiShape(raw[k],depth+1)]));
+  return typeof raw;
+ }
  async function loadBusinessProfile(b){
-  const read=(path)=>request(path,'GET',{},undefined,5000).catch(()=>null);
-  const [details,logoRaw,defs]=await Promise.all([read('/api4/business-details'),read('/api4/business-logo'),batch('/api4/text-custom-field-batch',5000).catch(()=>[])]);
-  const profile=CYManager.parseBusinessProfile(details,defs,b);
-  let logo=safeLogo(logoRaw)||safeLogo(CYManager.access(profile.raw,'logo'))||safeLogo(CYManager.access(profile.raw,'image'));
+  const read=async(path)=>{try{return {body:await request(path,'GET',{},undefined,5000),error:null};}catch(e){return {body:null,error:e.message};}};
+  const [detailResult,logoResult,defs]=await Promise.all([read('/api4/business-details'),read('/api4/business-logo'),batch('/api4/text-custom-field-batch',5000).catch(()=>[])]);
+  const details=detailResult.body,logoRaw=logoResult.body,profile=CYManager.parseBusinessProfile(details,defs,b);
+  let logo=await logoToPNG(logoRaw)||await logoToPNG(CYManager.access(profile.raw,'logo'))||await logoToPNG(CYManager.access(profile.raw,'image'));
   if(!logo){const images=CYManager.access(CYManager.access(profile.raw,'customFields2'),'images')||{};
    if(Object.keys(images).length){const imageDefs=await batch('/api4/image-custom-field-batch',5000).catch(()=>[]);
-    const fields=imageDefs.filter(x=>/^(business logo|company logo|logo)$/i.test(String(CYManager.access(x.item,'name')||'').trim())).map(x=>x.key);
-    const candidates=Object.entries(images).filter(([k])=>fields.includes(k)).map(([,v])=>safeLogo(v)).filter(Boolean);
-    if(candidates.length===1)logo=candidates[0];
+    const fields=imageDefs.filter(x=>/^(business logo|company logo|logo)$/i.test(String(CYManager.access(x.item,'name')||CYManager.access(x.item,'label')||'').trim())).map(x=>String(x.key).replace(/[{}-]/g,'').toLowerCase());
+    const candidates=Object.entries(images).filter(([k])=>fields.includes(k.replace(/[{}-]/g,'').toLowerCase()));
+    if(candidates.length===1)logo=await logoToPNG(candidates[0][1]);
    }
   }
-  // Raster conversion enables native embedded PNG for Excel, preserving the aspect ratio.
-  if(logo){logo=await new Promise(resolve=>{const im=new Image();let done=false;const finish=v=>{if(!done){done=true;clearTimeout(timer);resolve(v);}};const timer=setTimeout(()=>finish(''),3000);im.onload=()=>{try{const scale=Math.min(1,600/im.naturalWidth,300/im.naturalHeight);const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(im.naturalWidth*scale));canvas.height=Math.max(1,Math.round(im.naturalHeight*scale));canvas.getContext('2d').drawImage(im,0,0,canvas.width,canvas.height);finish(canvas.toDataURL('image/png'));}catch{finish('');}};im.onerror=()=>finish('');im.src=logo;});}
+  profileDiagnostic={businessDetails:{response:apiShape(details),error:detailResult.error},businessLogo:{response:apiShape(logoRaw),error:logoResult.error},tinFound:!!profile.tin,logoFound:!!logo};
   return {business:b,name:profile.name,address:profile.address,tin:profile.tin,logo,loaded:!!details};
  }
+ function logoForProfile(profile){return profile&&localLogo?.business===profile.business?localLogo.logo:profile?.logo||'';}
+ $('manualCompanyLogo').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return;
+  if(!companyProfile||!items){$('logoStatus').textContent='Connect to the active business first.';return;}
+  const b=business;if(file.size>5e6){$('logoStatus').textContent='Logo must be under 5 MB.';return;}
+  const png=await logoToPNG(file);if(b!==business||await context().catch(()=>null)!==b)return;
+  if(!png){$('logoStatus').textContent='Could not read the logo. Use PNG or JPEG.';return;}
+  localLogo={business:b,logo:png};$('logoStatus').textContent='Local logo loaded for this session.';render();
+ };
+ $('copyCompanyDiagnostics').onclick=async()=>{if(!profileDiagnostic){$('logoStatus').textContent='Connect to Manager first.';return;}try{await navigator.clipboard.writeText(JSON.stringify(profileDiagnostic,null,2));$('logoStatus').textContent='Company API diagnostics copied.';}catch{$('companyDiagnostics').value=JSON.stringify(profileDiagnostic,null,2);$('companyDiagnostics').hidden=false;}};
  function applyCompanyProfile(){
   const profile=companyProfile;
   form.elements.company.value=profile?.name||business||'';
   form.elements.companyAddress.value=profile?.address||'';
   form.elements.companyTaxId.value=profile?.tin||'';
  }
- getCompanyLogo=(name)=>companyProfile?.business===business&&name===companyProfile.name?companyProfile.logo:'';
+ getCompanyLogo=(name)=>companyProfile?.business===business&&name===companyProfile.name?logoForProfile(companyProfile):'';
  function mapping(){if(!items)return;const am=CYManager.amounts(CYPay.calculate(data()));$('managerMapping').innerHTML='<div style="overflow:auto"><table class="manager-map"><thead><tr><th>Payroll line</th><th>Existing Manager item</th><th>Amount / status</th></tr></thead><tbody>'+CYManager.fields.filter(f=>am[f.id]!==0||f.id==='gross').map(f=>{let options=CYManager.active(items[f.group]);let item=options.find(x=>x.key===selection[f.id]);let err=CYManager.validateMapping(f,item,items);return '<tr><td>'+esc(f.title)+(f.expense?' · '+f.expense:'')+'</td><td><select data-map="'+esc(f.id)+'"><option value="">Not mapped</option>'+options.map(x=>'<option value="'+esc(x.key)+'" '+(x.key===selection[f.id]?'selected':'')+'>'+esc(CYManager.access(x.item,'name'))+'</option>').join('')+'</select></td><td>'+eur(am[f.id])+'<br><span class="'+(err?'bad':'ok')+'">'+esc(err||(am[f.id]?'Ready':'Mapped'))+'</span></td></tr>';}).join('')+'</tbody></table></div>';}
  function currentEmployee(){return items?.employees.find(x=>x.key===$('managerEmployee').value);}
  let ytdSnapshot=null,ytdError='Not loaded',ytdRequest=0,lastPosted=null;
@@ -584,7 +619,7 @@ if(typeof window!=='undefined'){
    render();invalidate();if(e){refreshYtd();mapping();if(info.warnings.length)postStatus(info.warnings.join(' '),true);}
  }
  $('managerConnect').onclick=async()=>{if(busy)return;busy=true;invalidate();items=null;companyProfile=null;clearYtd('Connecting to Manager');detectedCurrency=null;render();postStatus('');$('managerSetup').hidden=true;$('managerPosting').hidden=true;$('managerConnect').disabled=true;status('Connecting to active business…');
-  try{const b=await context();const groups=['employees','earnings','deductions','contributions','expenses','liabilities'];const [results,profile]=await Promise.all([Promise.all(groups.map(k=>batch(CYManager.paths[k]))),loadBusinessProfile(b)]);if(await context()!==b)throw Error('Active business changed.');if(business!==b){form.elements.companyAddress.value='';form.elements.companyTaxId.value='';form.elements.employeeAddress.value='';form.elements.location.value='';form.elements.businessArea.value='';}business=b;companyProfile=profile;items=Object.fromEntries(groups.map((k,i)=>[k,results[i]]));items.employeeFieldKeys=await loadEmployeeFieldKeys(items.employees);detectedCurrency=await currencyCode();if(await context()!==b)throw Error('Active business changed.');$('managerCurrency').value=detectedCurrency?(detectedCurrency==='EUR'?'EUR':'OTHER'):'';$('managerCurrency').disabled=!!detectedCurrency;selection=Object.fromEntries(CYManager.fields.map(f=>[f.id,CYManager.findDefault(f,items[f.group])]));applyCompanyProfile();
+  try{const b=await context();const groups=['employees','earnings','deductions','contributions','expenses','liabilities'];const [results,profile]=await Promise.all([Promise.all(groups.map(k=>batch(CYManager.paths[k]))),loadBusinessProfile(b)]);if(await context()!==b)throw Error('Active business changed.');if(business!==b){localLogo=null;form.elements.companyAddress.value='';form.elements.companyTaxId.value='';form.elements.employeeAddress.value='';form.elements.location.value='';form.elements.businessArea.value='';}business=b;companyProfile=profile;items=Object.fromEntries(groups.map((k,i)=>[k,results[i]]));items.employeeFieldKeys=await loadEmployeeFieldKeys(items.employees);detectedCurrency=await currencyCode();if(await context()!==b)throw Error('Active business changed.');$('managerCurrency').value=detectedCurrency?(detectedCurrency==='EUR'?'EUR':'OTHER'):'';$('managerCurrency').disabled=!!detectedCurrency;selection=Object.fromEntries(CYManager.fields.map(f=>[f.id,CYManager.findDefault(f,items[f.group])]));applyCompanyProfile();$('logoStatus').textContent=logoForProfile(companyProfile)?'Company logo loaded.':'No logo returned by Manager. Upload a local logo or copy API diagnostics.';
    $('managerEmployee').innerHTML='<option value="">Select employee</option>'+CYManager.active(items.employees).filter(x=>!CYManager.access(x.item,'currency')).map(x=>'<option value="'+esc(x.key)+'">'+esc(CYManager.access(x.item,'name'))+'</option>').join('');
    $('managerSetup').hidden=false;$('managerPosting').hidden=false;status('Connected: '+(companyProfile?.name||b)+' · '+items.employees.length+' employees'+(detectedCurrency?' · '+detectedCurrency:'')+(!companyProfile?.loaded?' · Business Details unavailable; enter manually.':''));render();mapping();
   }catch(e){status(e.message,true);}finally{busy=false;$('managerConnect').disabled=false;invalidate();}
@@ -648,10 +683,10 @@ if(typeof window!=='undefined'){
    const period=periodMatch?periodMatch[1]:row.date.slice(0,7);
    const currency=row.verifiedCurrency?(historyCurrency||'Base currency'):row.currency;
    let annualYtd={ytd:null,note:''};try{const eligible=CYManager.ytdRecords(history,row.employeeKey,row.date);annualYtd={ytd:sumPayslipLayouts(eligible.map(CYManager.historyLayout)),note:'YTD: 1 January – '+dateName(row.date)+' · Recorded amounts; includes all payslips on this date.'};}catch(e){annualYtd.note='YTD unavailable — '+e.message;}
-   const meta=[['Employee',row.name],['Pay period',periodName(period)],['Social Insurance Number',row.siNo],['Payment date (recorded)',dateName(row.date)],['Employee ID',row.employeeId],['Start date',dateName(row.startDate)],['Company Tax ID',historyProfile?.tin||''],['Currency',currency]];
-   $('historySheet').innerHTML=payslipHTML({company:historyProfile?.name||historyBusiness,companyAddress:historyProfile?.address||'',companyLogo:historyProfile?.logo||'',meta,...CYManager.historyLayout(row),currency,employeeAddress:row.employeeAddress,ytd:annualYtd.ytd,ytdNote:annualYtd.note})+row.warnings.map(x=>'<p class="alert">'+esc(x)+'</p>').join('');
+   const meta=[['Employee',row.name],['Pay period',periodName(period)],['Social Insurance Number',row.siNo],['Payment date (recorded)',dateName(row.date)],['Employee ID',row.employeeId],['Start date',dateName(row.startDate)],['TIN',historyProfile?.tin||''],['Currency',currency]];
+   $('historySheet').innerHTML=payslipHTML({company:historyProfile?.name||historyBusiness,companyAddress:historyProfile?.address||'',companyLogo:logoForProfile(historyProfile),meta,...CYManager.historyLayout(row),currency,employeeAddress:row.employeeAddress,ytd:annualYtd.ytd,ytdNote:annualYtd.note})+row.warnings.map(x=>'<p class="alert">'+esc(x)+'</p>').join('');
    $('historyFilters').hidden=true;$('historyDetail').hidden=false;
-   $('historyExcel').onclick=()=>{const parts=CYManager.splitEmployeeName(row.name),p={...parts,company:historyProfile?.name||historyBusiness,companyTaxId:historyProfile?.tin||'',companyAddress:historyProfile?.address||'',companyLogo:historyProfile?.logo||'',period,payDate:row.date,employeeId:row.employeeId,siNo:row.siNo,startDate:row.startDate,employeeAddress:row.employeeAddress};const layout=CYManager.historyLayout(row);saveBlob(('CYPay-'+row.name+'-'+period).replace(/[^\p{L}\p{N}_-]/gu,'-')+'.xlsx',exportPayslip(p,layout,annualYtd.ytd,layout,currency,annualYtd.note));};
+   $('historyExcel').onclick=()=>{const parts=CYManager.splitEmployeeName(row.name),p={...parts,company:historyProfile?.name||historyBusiness,companyTaxId:historyProfile?.tin||'',companyAddress:historyProfile?.address||'',companyLogo:logoForProfile(historyProfile),period,payDate:row.date,employeeId:row.employeeId,siNo:row.siNo,startDate:row.startDate,employeeAddress:row.employeeAddress};const layout=CYManager.historyLayout(row);saveBlob(('CYPay-'+row.name+'-'+period).replace(/[^\p{L}\p{N}_-]/gu,'-')+'.xlsx',exportPayslip(p,layout,annualYtd.ytd,layout,currency,annualYtd.note));};
  }
  $('historyTab').onclick=()=>{showHistory();if(embedded)loadHistory();else historyStatus('Open the extension inside Manager.io to load existing payslips.',true);};
  $('historyLoad').onclick=loadHistory;
